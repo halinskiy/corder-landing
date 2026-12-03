@@ -5276,6 +5276,23 @@ button:focus:not(:focus-visible) {
   padding-top: 32px;
 }
 
+/* Short note pages (/checkout, /thanks, /contact/sales since Corder went
+ * free): no content between the sub and the button, so the button sits
+ * right under the sub instead of at the bottom of the screen. */
+.install-page--note .install-page__inner {
+  min-height: 0;
+}
+.install-page--note .install-page__footer-actions {
+  margin-top: 0;
+  padding-top: 32px;
+  align-self: stretch;
+}
+@media (max-width: 767px) {
+  .install-page--note .install-page__footer-actions {
+    align-items: stretch;
+  }
+}
+
 /* Three install step CARDS (2026-05-27 v3). Each step lives in its
  * own hairline card -- same border + radius language as
  * .hl-meeting-item--failed in the live demo (referenced by the
@@ -5566,6 +5583,14 @@ button:focus:not(:focus-visible) {
   .contact-hub__cards {
     grid-template-columns: 1fr 1fr;
     gap: 20px;
+  }
+  /* One card (the sales card went with the paid plans, 2026-12-03):
+   * span both columns and centre it at the width of one column. */
+  .contact-hub__card:only-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 530px;
   }
 }
 
@@ -7023,6 +7048,8 @@ button:focus:not(:focus-visible) {
 .acct-line:last-child { margin-bottom: 0; }
 /* A note that follows the hairline rows (free-plan blurb) gets breathing room. */
 .acct-rows + .acct-line { margin-top: 18px; }
+/* Subscriber note under the cloud-hours bar. */
+.acct-usage + .acct-line { margin-top: 24px; }
 .acct-line code {
   font-family: var(--font-mono, monospace);
   font-size: 13px;

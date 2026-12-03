@@ -11,7 +11,7 @@ const DATA_SOURCE = "projects/corder-landing/src/components/sections/Faq.tsx";
  * Section 7 — FAQ.
  *
  * Re-uses the kit's `FAQAccordion` (multi-open by default), backed by
- * the 10 questions in copy.json. Privacy questions sit first per the
+ * the questions in copy.json. Privacy questions sit first per the
  * F.A "Skeptic" structure.
  */
 export function Faq() {
@@ -29,10 +29,10 @@ export function Faq() {
       data-tokens="color-text,color-text-muted,color-border,font-serif,ease-out"
       className="relative w-full"
     >
-      {/* +48px top push -- pulls FAQ away from the Pricing block edge
-          so the section reads as its own chapter rather than a tail to
-          Pricing. Bottom padding kept at original 8/52 because the
-          FormSentinel/Footer rhythm below already breathes. */}
+      {/* +48px top push -- pulls FAQ away from the Testimonials block
+          so the section reads as its own chapter. Bottom padding kept at
+          original 8/52 because the FormSentinel/Footer rhythm below
+          already breathes. */}
       <div className="page-container pt-[80px] pb-8 md:pt-[100px] md:pb-[52px]">
         {/* `.faq-list` wrap reserves the right side of the page for the
             floating CorderPresenceForm. At lg+ it pulls the FAQ items in

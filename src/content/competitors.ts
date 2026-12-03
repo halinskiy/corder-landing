@@ -81,19 +81,21 @@ export const PRODUCTS: Record<ProductId, Product> = {
     botNote: "Never. Records your microphone and the system audio on your Mac as two separate tracks",
     platforms: "macOS 14.2 or later on Apple Silicon (M1 and newer). Intel Macs, Windows and phones are not supported",
     transcription:
-      "On your Mac with a local Whisper model on the free plan; in the cloud on Pro and Max",
+      "On your Mac, with a local Whisper model. The audio is not uploaded for transcription",
     storage:
-      "Audio, transcript and screen video stay in a folder on your Mac until you delete them. With an account, transcript text, titles and summaries are also kept in your Corder account",
-    freePlan: "Unlimited transcription on your Mac (free account needed)",
-    cheapestPaid: "Pro: $3 a month or $29 a year (launch price)",
+      "Audio, transcript and screen video stay in a folder on your Mac until you delete them. With an account, the transcript text also syncs to your Corder account unless you switch sync off",
+    freePlan:
+      "Everything is free. Without an account it keeps 2 recordings at a time; a free account removes that cap",
+    cheapestPaid: "None, Corder is free",
     openSource: "GPL-3.0",
     languages: "40+, detected automatically, including calls that switch language",
     appTech: "Native Swift",
-    speakers: "On every plan. Microphone and system audio are separate tracks, which is how it tells you apart from everyone else",
-    summaries: "Summaries and chapters on every plan (they need a connection)",
+    speakers: "Worked out on your Mac. Microphone and system audio are separate tracks, which is how it tells you apart from everyone else",
+    summaries:
+      "Summaries and chapters with a free account, written by Google Gemini from the transcript text, or by a local model in Ollama or LM Studio",
     exports: "Transcript as Markdown or JSON, plus the audio and the screen video",
     sources: [
-      { label: "Corder: features, pricing and FAQ", url: "https://getcorder.com/" },
+      { label: "Corder: features and FAQ", url: "https://getcorder.com/" },
       { label: "Corder source code on GitHub", url: "https://github.com/halinskiy/Corder" },
     ],
     checked: "2026-12-03",

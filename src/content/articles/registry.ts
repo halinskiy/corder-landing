@@ -76,7 +76,7 @@ export const ARTICLES: ArticleMeta[] = [
     description:
       "Otter or Corder on a Mac: bot options, free plan limits, where transcription runs, what is stored, and prices as of December 2026, with sources.",
     hubLine:
-      "Otter has live captions and apps everywhere. Corder never uses a bot and has no transcription cap on the free plan.",
+      "Otter has live captions and apps everywhere. Corder is free, never uses a bot and has no transcription cap.",
     published: "2026-12-03",
     updated: "2026-12-03",
   },
@@ -89,7 +89,7 @@ export const ARTICLES: ArticleMeta[] = [
     description:
       "MacWhisper is built around files, Corder around calls. What each does better on a Mac, with prices, formats and platforms checked in December 2026.",
     hubLine:
-      "MacWhisper for files and a single payment; Corder for calls, with speaker labels and summaries on the free plan.",
+      "MacWhisper for files and a single payment; Corder for calls, free, with speaker labels and summaries.",
     published: "2026-12-03",
     updated: "2026-12-03",
   },

@@ -8,7 +8,7 @@ const DATA_SOURCE = "projects/corder-landing/src/app/contact/page.tsx";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Talk to the maker about Corder for your team, or send a bug report, feature request, or a hello.",
+    "Send the maker a question, a bug report, a feature request, or a hello.",
   alternates: { canonical: "/contact/" },
 };
 

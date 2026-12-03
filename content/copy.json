@@ -1,10 +1,10 @@
 {
   "meta": {
     "lang": "en",
-    "title": "Corder: Mac meeting recorder with no bot in the call",
-    "description": "Corder records system audio and transcribes your meetings, with no bot in the call. Speaker labels, searchable transcript, recordings stored on your Mac. Free to download for macOS 14.2 or later on Apple Silicon",
-    "ogTitle": "Corder. The Mac recorder with no bot in the call",
-    "ogDescription": "Record any meeting on macOS. Speakers labelled, transcript searchable. No bot joins the call, and your recordings stay on your Mac. No third participant ever joins"
+    "title": "Corder: free Mac meeting recorder with no bot in the call",
+    "description": "Corder is a free Mac meeting recorder with no bot in the call. Transcription runs on your Mac, speakers are labelled, and recordings stay in a folder on your Mac. macOS 14.2 or later on Apple Silicon",
+    "ogTitle": "Corder. The free Mac recorder with no bot in the call",
+    "ogDescription": "Record any meeting on your Mac for free. The transcript is made on your Mac, speakers are labelled, and no bot joins the call"
   },
   "nav": {
     "links": [
@@ -15,10 +15,6 @@
       {
         "label": "Features",
         "href": "#features"
-      },
-      {
-        "label": "Pricing",
-        "href": "#pricing"
       },
       {
         "label": "FAQ",
@@ -42,7 +38,7 @@
       "your design reviews",
       "your thinking aloud"
     ],
-    "subhead": "Keeps the {{Transcript}} on your Mac. No bot joins the call",
+    "subhead": "Free, and it transcribes on your Mac. No bot joins the call",
     "ctaPrimary": "Download for Mac",
     "ctaSecondary": "How it works",
     "ctaHint": "Requires macOS 14.2 or later on Apple Silicon",
@@ -51,7 +47,7 @@
   },
   "audienceLine": {
     "text": "For founders taking investor calls, consultants on client kickoffs, and anyone who thinks out loud and needs it written down",
-    "_accentRangesNote": "Word indices are 0-based, half-open [start, end). End is exclusive. AudienceLine.tsx reads these directly",
+    "_accentRangesNote": "Word indices are 0-based, [start, end) with the end excluded. AudienceLine.tsx reads these directly",
     "accentRanges": [
       [
         1,
@@ -65,89 +61,6 @@
         10,
         15
       ]
-    ]
-  },
-  "privacy": {
-    "eyebrow": "What happens to your audio",
-    "heading": "Your recordings stay on your Mac",
-    "subhead": "By default your recordings and transcripts are stored on your Mac, and no bot ever joins the call. They stay in your own folder until you delete them",
-    "cards": [
-      {
-        "tag": "Default",
-        "heading": "Fast, accurate, free",
-        "body": "Corder records system audio and your microphone at the OS level, so no bot joins the call and no participant tile shows up. On the free plan transcription runs on your Mac, and you get a labelled transcript in seconds",
-        "specList": [
-          {
-            "key": "Engine",
-            "value": "Free on your Mac, paid in the cloud"
-          },
-          {
-            "key": "Transit",
-            "value": "Recordings stay on your Mac by default"
-          },
-          {
-            "key": "Audio retention",
-            "value": "Stays on your Mac until you delete it"
-          },
-          {
-            "key": "Cost",
-            "value": "Free to start"
-          }
-        ]
-      },
-      {
-        "tag": "Local storage",
-        "heading": "Your files, your Mac",
-        "body": "The transcript and the original audio live in ~/Library/Application Support/Corder/ until you delete them. On a paid plan you can switch to cloud transcription for tougher audio, and even then the audio is discarded the moment the transcript is back",
-        "specList": [
-          {
-            "key": "Transcript",
-            "value": "~/Library/Application Support/Corder/"
-          },
-          {
-            "key": "Audio",
-            "value": "Same folder, .m4a format"
-          },
-          {
-            "key": "Cloud",
-            "value": "Free runs on your Mac, paid uses the cloud"
-          },
-          {
-            "key": "Delete",
-            "value": "Remove the file from Finder, that is all"
-          }
-        ]
-      }
-    ]
-  },
-  "how": {
-    "eyebrow": "How it works",
-    "heading": "",
-    "steps": [
-      {
-        "number": "01",
-        "heading": "No bot in your call",
-        "body": "Corder records what your Mac plays and what your microphone hears at the OS level. The other side sees no third participant in the call",
-        "liveDemo": "no-bot"
-      },
-      {
-        "number": "02",
-        "heading": "Studio-grade transcript, with playback",
-        "body": "Microphone and system audio are kept as two parallel tracks, merged by timestamp. You get speaker columns and the original audio to scrub through later",
-        "liveDemo": "transcript"
-      },
-      {
-        "number": "03",
-        "heading": "Re-transcribe is free",
-        "body": "We cache raw turns by audio hash in a local SQLite. Coming back weeks later to re-map speakers or re-run the merge costs no extra API calls",
-        "liveDemo": "clarify"
-      },
-      {
-        "number": "04",
-        "heading": "Free, and it stays free",
-        "body": "Free to start. No account, no API key, no monthly bill. Just download and record.",
-        "liveDemo": "byok"
-      }
     ]
   },
   "worksWith": {
@@ -196,7 +109,7 @@
         "visualHint": "screen-video-frame"
       },
       {
-        "eyebrow": "AUTO-DETECT",
+        "eyebrow": "DETECT",
         "heading": "Catches the meeting first",
         "body": "Menu bar widget, always one click away.",
         "visualHint": "popover-widget"
@@ -208,7 +121,7 @@
         "visualHint": "drag-out-gesture"
       },
       {
-        "eyebrow": "NO-BOT",
+        "eyebrow": "NO BOT",
         "heading": "No bot joins the call",
         "body": "The other side sees one less tile.",
         "visualHint": "no-bot-grid"
@@ -220,103 +133,6 @@
         "visualHint": "language-mock"
       }
     ]
-  },
-  "pricing": {
-    "eyebrow": "Pricing",
-    "heading": "Pricing",
-    "subhead": "Launch prices on Pro and Max while Corder is new. The free tier always ships with the download",
-    "billing": {
-      "monthlyLabel": "Monthly",
-      "annualLabel": "Yearly"
-    },
-    "tiers": [
-      {
-        "name": "Free",
-        "tagline": "Great for trying Corder on a few calls a month.",
-        "badge": null,
-        "monthly": {
-          "price": "$0",
-          "priceUnit": "forever"
-        },
-        "annual": {
-          "price": "$0",
-          "priceUnit": "forever"
-        },
-        "features": [
-          "Unlimited on-device transcription with a free account",
-          "Speakers labelled on every call",
-          "Summaries and chapters on every recording",
-          "Searchable transcript, drag out to Notion",
-          "Screen video captured alongside the audio",
-          "No bot joins the call"
-        ],
-        "cta": "Download for Mac",
-        "ctaHref": "/install/",
-        "ctaStyle": "secondary",
-        "highlight": false,
-        "trackEvent": "cta_free_click",
-        "trackBilling": null
-      },
-      {
-        "name": "Pro",
-        "tagline": "Great for regular meetings, customer calls and design reviews.",
-        "badge": null,
-        "monthly": {
-          "price": "$3",
-          "priceOriginal": "$10",
-          "priceUnit": "month",
-          "billNote": "Launch price"
-        },
-        "annual": {
-          "price": "$29",
-          "priceOriginal": "$99",
-          "priceUnit": "year",
-          "billNote": "Launch price, works out to $2.42 a month"
-        },
-        "features": [
-          "Everything in Free, plus:",
-          "Cloud transcription, 25 hours of audio a month (both sides of a call count). Long calls come back faster and your Mac stays cool",
-          "Transcript polish: punctuation, names and terms tidied up by a language model",
-          "Priority support, direct line to the maker"
-        ],
-        "cta": "Get Pro",
-        "ctaStyle": "secondary",
-        "highlight": false,
-        "trackEvent": "cta_pro_click",
-        "trackBilling": "pro_launch",
-        "comingSoon": false
-      },
-      {
-        "name": "Max",
-        "tagline": "Great for people who record daily and want the most from every call.",
-        "badge": null,
-        "monthly": {
-          "price": "$7",
-          "priceOriginal": "$24",
-          "priceUnit": "month",
-          "billNote": "Launch price"
-        },
-        "annual": {
-          "price": "$69",
-          "priceOriginal": "$239",
-          "priceUnit": "year",
-          "billNote": "Launch price, works out to $5.75 a month"
-        },
-        "features": [
-          "Everything in Pro, plus:",
-          "250 hours of audio a month, 10x Pro. Enough to record every call you take",
-          "Dedicated support, same-day reply",
-          "Early access to what's next"
-        ],
-        "cta": "Get Max",
-        "ctaStyle": "secondary",
-        "highlight": false,
-        "trackEvent": "cta_max_click",
-        "trackBilling": "max_launch",
-        "comingSoon": false
-      }
-    ],
-    "microcopy": "Prices in USD. macOS 14.2 or later, Apple Silicon"
   },
   "testimonials": {
     "heading": "Reviews",
@@ -364,12 +180,32 @@
     "heading": "Things people ask",
     "items": [
       {
-        "q": "Does Corder send my audio to the cloud?",
-        "a": "On the free plan transcription runs on your Mac with a local Whisper model, and the audio does not leave the Mac. There are two exceptions, both only when you are signed in: if your Mac cannot run the model, or runs it far slower than real time, that recording is transcribed in the cloud instead, up to 2 hours a month. Paid plans send the audio to the cloud for every transcript, where it is used to make the transcript and not kept by Corder; the provider holds it only for that job under its API terms. With an account, the transcript text, titles and summaries are stored in your Corder account so they can be generated and shared; the audio itself stays on your Mac. No bot ever joins the call. Corder is open source, so you can read exactly what it does rather than take our word for it."
+        "q": "Is Corder really free?",
+        "a": "Yes. Corder is free for everyone and there is nothing to buy. Without an account it keeps up to 2 recordings at a time; a free account removes that cap."
+      },
+      {
+        "q": "Does my audio leave my Mac?",
+        "a": "Not for transcription. A Whisper model on your Mac writes the transcript and works out who said what. The audio leaves your Mac only when you share a meeting, because the share link carries a copy of it for 30 days."
+      },
+      {
+        "q": "What do I need an account for?",
+        "a": "Corder works without one but keeps at most 2 recordings at a time. A free account, with Google or your email, removes the cap and adds automatic titles, summaries and chapters, transcript sync, share links and screen video in high resolution."
+      },
+      {
+        "q": "What is sent to the cloud?",
+        "a": "With an account, titles, summaries and chapters are written by Google Gemini from the transcript text, never the audio. Sync keeps the transcript text in your Corder account, stored in the EU, and can be switched off in Settings. Usage counts with no meeting content are on by default and can be switched off too."
+      },
+      {
+        "q": "Can I keep everything on my Mac?",
+        "a": "Yes. Pick a local model for summaries (Ollama or LM Studio) in Settings, Advanced, Summaries, or turn on Local only in Settings, Advanced to block every cloud feature. With Local only on, Corder connects only to download the transcription model and app updates."
+      },
+      {
+        "q": "What happens on first launch?",
+        "a": "Corder downloads its transcription model once, about 1.5 GB. You can record right away; the transcript starts when the model is ready."
       },
       {
         "q": "Is it legal to record a call?",
-        "a": "That depends on where you and the other people are. Some places let one participant record, others require everyone to agree first. Corder does not decide this for you and does not ask anyone on your behalf, so the responsibility is yours. If you are unsure, say you are recording. Most people say yes."
+        "a": "That depends on where you and the other people are: some places let one participant record, others require everyone to agree first. Corder does not decide this or ask anyone on your behalf, so the responsibility is yours. If you are unsure, say you are recording."
       },
       {
         "q": "Does the other side know I am recording?",
@@ -380,36 +216,32 @@
         "a": "Yes, under the GPL-3.0. The capture and transcription code is on GitHub, so you can read exactly how it handles your audio and where it goes. Anyone can build it from source."
       },
       {
-        "q": "Where does my audio live?",
-        "a": "In ~/Library/Application Support/Corder/recordings/, in a folder named after the meeting. Browse, copy or delete them in Finder like any other file. Delete a recording in Corder and the files go with it."
+        "q": "Where are my recordings stored?",
+        "a": "In ~/Library/Application Support/Corder/, a folder on your Mac that holds the audio, the optional screen video and the transcript. They stay there until you delete them, in Corder or in Finder."
       },
       {
         "q": "Does it record Zoom, Meet, Discord?",
         "a": "Anything that plays through your Mac. Zoom, Google Meet, Microsoft Teams, FaceTime, Discord, Slack huddles, a browser tab, a phone call on speaker. Corder captures your microphone and the system audio as two separate tracks, which is also how it tells you apart from everyone else."
       },
       {
-        "q": "Which languages does it support?",
+        "q": "Which languages does it transcribe?",
         "a": "Transcription covers forty plus languages and picks the language up on its own, including when a call switches between them. The app interface itself is English only for now."
       },
       {
         "q": "Does it need an internet connection?",
-        "a": "Recording never needs a connection. On the free plan transcription runs on your Mac once the 1.5 GB model has downloaded, so a meeting recorded on a plane transcribes on the plane. Titles, summaries, sharing and paid cloud transcription need a connection."
+        "a": "Recording never needs one. Once the model has downloaded, transcription runs on your Mac, so a meeting recorded on a plane transcribes on the plane. Titles, sync and sharing need a connection, and so do summaries unless you pick a local model for them."
       },
       {
-        "q": "Which version of macOS does it require?",
-        "a": "macOS 14.2 or later on an Apple Silicon Mac (M1 and newer). Intel Macs are not supported: the on-device model needs the Neural Engine."
+        "q": "Which Macs does it run on?",
+        "a": "Apple Silicon Macs (M1 or later) with macOS 14.2 or later. There is no version for Intel Macs, Windows or phones."
       },
       {
         "q": "Can I export the transcript?",
         "a": "Yes. Transcript as Markdown or JSON, the audio, the screen video, or everything as one archive. The files are yours, in ordinary formats, and nothing is locked to Corder."
       },
       {
-        "q": "Is there a Windows version?",
-        "a": "Not today. Corder is built on macOS audio capture, so a Windows version means writing that part again. If enough people want it, it gets written."
-      },
-      {
-        "q": "What do Pro and Max cost?",
-        "a": "Pro is $3 a month or $29 a year, Max is $7 a month or $69 a year, at the launch price shown on this page. Both add cloud transcription with a monthly allowance of audio hours. The free tier is not a trial: it does not expire and it does not cap how much you transcribe on your Mac."
+        "q": "I paid for Pro or Max. What happens now?",
+        "a": "Subscriptions bought before 3 December 2026 keep working as before, cloud transcription included, until you cancel. You can cancel any time from your account page, and refunds follow the refund policy. New subscriptions can no longer be bought."
       }
     ]
   },
@@ -421,7 +253,7 @@
       "items": [
         "Have meetings across several projects",
         "Discuss technical work on those meetings",
-        "Don't want a third-party bot in your call",
+        "Don't want a third party bot in your call",
         "Often come back to what was said in past meetings"
       ]
     },
@@ -435,162 +267,10 @@
       ]
     }
   },
-  "comparison": {
-    "heading": "Why Corder",
-    "subhead": "We don't name competitors on most of the page, but here's where Corder lands when you put us next to everyone",
-    "headers": [
-      "",
-      "Corder",
-      "Granola",
-      "Otter",
-      "Grain",
-      "Fireflies",
-      "Fathom",
-      "tl;dv",
-      "Read.ai"
-    ],
-    "rows": [
-      {
-        "feature": "No bot in the call",
-        "values": [
-          "Yes",
-          "Yes",
-          "No",
-          "No",
-          "n/a",
-          "No",
-          "n/a",
-          "No"
-        ],
-        "highlight": [
-          true,
-          true,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ]
-      },
-      {
-        "feature": "No subscription",
-        "values": [
-          "Yes",
-          "No",
-          "No",
-          "No",
-          "No",
-          "No",
-          "No",
-          "No"
-        ],
-        "highlight": [
-          true,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ]
-      },
-      {
-        "feature": "Native Swift macOS app",
-        "values": [
-          "Yes",
-          "Yes",
-          "No",
-          "No",
-          "No",
-          "No",
-          "No",
-          "No"
-        ],
-        "highlight": [
-          true,
-          true,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ]
-      },
-      {
-        "feature": "Dual-track speaker model",
-        "values": [
-          "Yes",
-          "No",
-          "No",
-          "No",
-          "No",
-          "No",
-          "No",
-          "No"
-        ],
-        "highlight": [
-          true,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ]
-      },
-      {
-        "feature": "Re-transcribe at zero extra cost",
-        "values": [
-          "Yes",
-          "No",
-          "No",
-          "No",
-          "No",
-          "No",
-          "No",
-          "No"
-        ],
-        "highlight": [
-          true,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false,
-          false
-        ]
-      }
-    ]
-  },
-  "finalCta": {
-    "preheading": "Pay Google, not us",
-    "calculatorPrefix": "For",
-    "calculatorSuffix": "hours of meetings a month,",
-    "lineGoogle": "you'd pay Google about",
-    "lineUs": "Free download. About $0.30 per recorded hour goes to Google",
-    "cta": "Download for Mac",
-    "ctaHref": "/install/",
-    "footer": "macOS 14.2 or later, Apple Silicon, free to download",
-    "ratePerHour": 0.3,
-    "defaultHours": 30,
-    "minHours": 1,
-    "maxHours": 100
-  },
   "contact": {
-    "_note": "Powers /contact hub (two cards: Sales + Help) and /contact/sales (form). Pattern mirrors granola.ai/contact -- centred serif heading, two equal cards with an icon + heading + action link, plus a microcopy fallback row.",
+    "_note": "Powers the /contact hub: one help card plus a fallback email row.",
     "title": "Contact us",
     "cards": [
-      {
-        "icon": "team",
-        "heading": "Want Corder for your team?",
-        "linkLabel": "Talk to the maker",
-        "linkHref": "/contact/sales/"
-      },
       {
         "icon": "help",
         "heading": "Need help or have feedback?",
@@ -599,21 +279,7 @@
       }
     ],
     "fallback": "Press, privacy, or legal? Reach the maker at ",
-    "fallbackEmail": "hello@getcorder.com",
-    "sales": {
-      "title": "Corder for teams",
-      "subhead": "Tell the maker how many seats you need, what tools you live in, and anything else worth knowing. Reply lands the same day.",
-      "emailLabel": "Work email",
-      "emailPlaceholder": "you@company.com",
-      "subjectLabel": "Company",
-      "messageLabel": "What are you looking for?",
-      "subjectPlaceholder": "Acme Inc",
-      "messagePlaceholder": "Seats, tools, timeline...",
-      "submitCta": "Send via Mail",
-      "submitNote": "Opens your default mail client with the message pre-filled. Nothing leaves until you hit Send there.",
-      "mailTo": "hello@getcorder.com",
-      "subjectPrefix": "Corder for teams"
-    }
+    "fallbackEmail": "hello@getcorder.com"
   },
   "footer": {
     "brandMark": "Corder",
@@ -641,10 +307,6 @@
           {
             "label": "Features",
             "href": "#features"
-          },
-          {
-            "label": "Pricing",
-            "href": "#pricing"
           },
           {
             "label": "FAQ",
@@ -685,7 +347,7 @@
     "baseline": "© 2026 Corder. Back to top"
   },
   "newsletter": {
-    "_note": "Retained for reference. As of 2026-05-27 the floating CorderPresence card shows a Download CTA instead of this newsletter form (see presenceCta below). Keep these fields in case the form re-mounts later.",
+    "_note": "Retained for reference. As of 2026-05-27 the floating CorderPresence card shows a Download CTA instead of this newsletter form (see presenceCta below). Keep these fields in case the form mounts again later.",
     "heading": "Be the first to know",
     "subhead": "New Feature Drops, No spam. We promise",
     "placeholder": "Your email",
@@ -697,7 +359,7 @@
   "presenceCta": {
     "_note": "Powers the floating CorderPresenceForm card and the inline CorderPresenceStaticSection (mobile / reduced-motion fallback). Replaced the newsletter form on 2026-05-27 -- the floating affordance is now a Download trigger, single goal.",
     "heading": "Ready to record?",
-    "subhead": "Free download. macOS 14.2 or later, Apple Silicon",
+    "subhead": "Free. macOS 14.2 or later, Apple Silicon",
     "cta": "Download for Mac",
     "ctaHref": "/install/"
   },
@@ -708,18 +370,18 @@
     "cards": [
       {
         "icon": "lock",
-        "heading": "Local storage",
-        "body": "Recordings stay on this Mac, browse them in Finder anytime. Transcripts sync to your account when you sign in."
+        "heading": "Stored on your Mac",
+        "body": "Audio, screen video and transcript stay in a folder on your Mac. Transcripts sync to your account when you sign in, and you can switch that off."
       },
       {
         "icon": "user-x",
-        "heading": "No third-party bot",
-        "body": "Records system audio. The other side sees no bot in the call."
+        "heading": "No bot joins",
+        "body": "Corder records system audio. The other side sees nothing new in their participant list."
       },
       {
         "icon": "eye-off",
-        "heading": "Private by default",
-        "body": "Recordings stay on your Mac. Diagnostics carry no meeting content and can be switched off."
+        "heading": "Transcribed on your Mac",
+        "body": "A Whisper model on your Mac writes the transcript, so the audio is not uploaded for it. Local only switches off every cloud feature."
       }
     ]
   },
@@ -744,7 +406,7 @@
         "number": "03",
         "side": "right",
         "heading": "Tune it to your workflow",
-        "body": "Toggle screen video, its resolution, auto-transcribe, and meeting auto-detect. Switch between light and dark with a click. Defaults you can change anytime, not preferences buried five menus deep"
+        "body": "Toggle screen video and its resolution, automatic transcription and meeting detection. Switch between light and dark with a click. Defaults you can change anytime, not preferences buried five menus deep"
       }
     ]
   },
@@ -753,7 +415,7 @@
     "metaDescription": "The same macOS app 4 months apart. Real screens from the first shipped build against the current one, and the finishing work between them.",
     "eyebrow": "Case study",
     "heading": "The making of Corder",
-    "subhead": "Corder today is a notarized, paid macOS product with a landing page, checkout and auto-updates. Built solo, finished deliberately. First shipped build on the left, today's on the right. Move the line.",
+    "subhead": "Corder today is a free, notarized macOS product with a landing page, accounts and automatic updates. Built solo, finished deliberately. First shipped build on the left, today's on the right. Move the line.",
     "chapters": [
       {
         "heading": "The archive",
@@ -767,7 +429,7 @@
       },
       {
         "heading": "Settings",
-        "body": "From a paste-your-API-key field to a system: grouped cards, one switch style, one accent color, every row written in the same voice. Boring in the best way.",
+        "body": "From a field to paste your API key into, to a system: grouped cards, one switch style, one accent color, every row written in the same voice. Boring in the best way.",
         "beforeLabel": "June 2026"
       },
       {
@@ -778,8 +440,8 @@
     ],
     "resultLine": "Corder started as AI output: it worked, it looked like a prototype. Every window is the real interface with the same data.",
     "cta": {
-      "heading": "I do this for AI-built products",
-      "subhead": "You bring a product an AI helped you build. In about 2 weeks I make it consistent, branded and shippable: components, spacing, states, copy. Async process, written updates, before-and-after pairs like the ones above.",
+      "heading": "I do this for products built with AI",
+      "subhead": "You bring a product an AI helped you build. In about 2 weeks I make it consistent, branded and shippable: components, spacing, states, copy. Async process, written updates, before and after pairs like the ones above.",
       "buttonLabel": "Get this for your product",
       "buttonHref": "mailto:hello@getcorder.com?subject=Finish%20my%20product",
       "secondaryLabel": "See Corder live",

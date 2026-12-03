@@ -5,7 +5,7 @@ import { AccountView } from "@/components/account/AccountView";
 export const metadata: Metadata = {
   title: "Account",
   description:
-    "Manage your Corder account, subscription and notification preferences.",
+    "Manage your Corder account, and a subscription bought before 3 December 2026.",
   alternates: { canonical: "/account/" },
   robots: { index: false, follow: false },
 };
@@ -29,8 +29,10 @@ const DATA_SOURCE = "projects/corder-landing/src/app/account/page.tsx";
  * Five sections, top to bottom:
  *   1. Profile: email (readonly), name (editable inline), Apple ID
  *      (readonly, "Not connected" placeholder until the Mac app links)
- *   2. Subscription: plan badge + status + next billing + Manage
- *      Subscription link to Paddle Customer Portal
+ *   2. Plan: "Free" for everyone; subscriptions bought before
+ *      3 December 2026 keep status, next billing and the Manage
+ *      subscription link to the Paddle Customer Portal. No upgrade or
+ *      buy button: Corder has no paid plans any more.
  *   3. Notifications: three toggles (product updates / tips / new
  *      features). Each writes to NotificationPrefs in the DB.
  *   4. Referrals: code + share link + invited count + free months

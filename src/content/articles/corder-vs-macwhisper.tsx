@@ -52,24 +52,20 @@ export default function CorderVsMacWhisper() {
           plus Qwen3 ASR on macOS 26, and Pro can send audio to cloud services such as OpenAI, ElevenLabs,
           Deepgram, Groq and Gladia when you choose to.
         </li>
-        <li>
-          You want summaries without a connection. MacWhisper Pro can summarize through a local
-          model in Ollama as well as through cloud keys. Corder summaries need a connection.
-        </li>
       </ul>
 
       <h2>Where Corder is the better choice</h2>
       <ul>
         <li>
           Most of your audio is calls. Corder records your microphone and the system audio as two
-          separate tracks and labels speakers on the free plan. On the MacWhisper page, system
+          separate tracks and labels speakers on your Mac for free. On the MacWhisper page, system
           audio recording, real time meeting transcription with speaker recognition, and speaker
           diarization are all listed under Pro.
         </li>
         <li>
-          You want summaries without setting anything up. Corder writes summaries and chapters on
-          every plan, including Free, with no API key of your own. MacWhisper summaries are a Pro
-          feature that runs through your own AI keys.
+          You want summaries without setting anything up. With a free account Corder writes
+          summaries and chapters with no API key of your own, or through a local model in Ollama
+          or LM Studio. MacWhisper summaries are a Pro feature that runs through your own AI keys.
         </li>
         <li>
           You want the screen as well. Corder captures screen video next to the audio, and can
@@ -81,9 +77,8 @@ export default function CorderVsMacWhisper() {
           source.
         </li>
         <li>
-          You want calls on the free plan. Corder Free records and transcribes meetings on your
-          Mac with no cap. Pro, at $3 a month or $29 a year (launch price), adds cloud
-          transcription, transcript polish and priority support.
+          You would rather pay nothing. Corder records and transcribes meetings on your Mac for
+          free, with no cap once you sign in with a free account, and has no paid plan.
         </li>
       </ul>
 
@@ -117,15 +112,15 @@ export default function CorderVsMacWhisper() {
       <h2>Is MacWhisper a subscription?</h2>
       <p>
         No. MacWhisper Pro is a single payment of €69 on Gumroad, as of December 2026, and there
-        is a free version. Corder is free, with optional Pro and Max plans billed monthly or
-        yearly for cloud transcription.
+        is a free version. Corder is free, with nothing to buy.
       </p>
 
       <h2>Which one keeps everything on my Mac?</h2>
       <p>
-        Both can transcribe entirely on the Mac. MacWhisper sends audio to a cloud service only
-        if you pick one in Pro. Corder Free transcribes on the Mac, while Pro and Max transcribe in
-        the cloud, and titles, summaries and sharing in Corder need a connection.
+        Both transcribe on the Mac. MacWhisper sends audio to a cloud service only if you pick one
+        in Pro. Corder never uploads audio for transcription. Its titles, summaries, sync and
+        sharing use the cloud, unless you turn on Local only, which blocks every cloud feature,
+        and pick a local model for summaries.
       </p>
 
       <h2>Can Corder export subtitles?</h2>

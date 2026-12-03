@@ -4,7 +4,6 @@ import { Features } from "@/components/sections/Features";
 import { Footer } from "@/components/sections/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { HowItWorks } from "@/components/sections/HowItWorks";
-import { Pricing } from "@/components/sections/Pricing";
 import { SmoothAnchors } from "@/components/nav/SmoothAnchors";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { WorksWith } from "@/components/sections/WorksWith";
@@ -35,8 +34,6 @@ export default function HomePage() {
       <Features />
       <hr className="section-divider" />
       <Testimonials />
-      <hr className="section-divider" />
-      <Pricing />
       <hr className="section-divider" />
       {/* Form-zone sentinel sits BEFORE Faq so the orb (CorderPresence state B)
           morphs into the contact card (state C) while the user is still

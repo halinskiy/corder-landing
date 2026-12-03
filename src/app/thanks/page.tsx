@@ -1,102 +1,17 @@
 import type { Metadata } from "next";
 
+import FreeNotePage from "../checkout/page";
+
 export const metadata: Metadata = {
-  title: "You're in",
-  description:
-    "Your Corder subscription is active. A receipt from Paddle is on its way. Open the Mac app to start.",
+  title: "Corder is free",
+  description: "Corder has no paid plans. Download it for your Mac and start recording.",
   alternates: { canonical: "/thanks/" },
   robots: { index: false, follow: false },
 };
 
-const DATA_SOURCE = "projects/corder-landing/src/app/thanks/page.tsx";
-
 /**
- * /thanks -- post-checkout welcome page.
- *
- * Shares the same shell as /install and /contact (.install-page +
- * .install-page__inner) so the three hub-style standalone pages read
- * as one family. The two action cards (corder:// deep link primary,
- * mailto secondary) are kept because they are functional, not just
- * decorative -- one launches the Mac app, the other opens a help
- * message draft for the missing-email case.
- *
- * Linked from Paddle Checkout's `settings.successUrl`. Tagged
- * noindex so search engines never see it.
+ * /thanks -- was the Paddle success page. Older Mac app builds and old
+ * checkout links may still land here, so it shows the same "Corder is
+ * free" note as /checkout instead of a 404.
  */
-export default function ThanksPage() {
-  return (
-    <main
-      data-component="ThanksPage"
-      data-source={DATA_SOURCE}
-      className="install-page"
-    >
-      <div className="page-container py-16 md:py-24">
-        <div className="install-page__inner mx-auto max-w-[1080px]">
-          <h1 className="install-page__heading">You&apos;re in.</h1>
-          <p className="install-page__sub install-page__sub--multi">
-            A receipt from Paddle is on its way to your inbox. Open
-            Corder on your Mac to start using your subscription.
-          </p>
-
-          <section className="thanks-page__cards">
-            <a
-              href="corder://activate"
-              className="thanks-card thanks-card--primary"
-              data-track-event="thanks_open_corder"
-            >
-              <div className="thanks-card__row">
-                <h2 className="thanks-card__heading">Open Corder</h2>
-                <ArrowRight />
-              </div>
-              <p className="thanks-card__body">
-                Launch the Mac app and sign in with the email you used
-                at checkout.
-              </p>
-            </a>
-
-            <a
-              href="/contact/"
-              className="thanks-card thanks-card--secondary"
-              data-track-event="thanks_no_email"
-            >
-              <div className="thanks-card__row">
-                <h2 className="thanks-card__heading">No email?</h2>
-                <ArrowRight />
-              </div>
-              <p className="thanks-card__body">
-                Check spam first (Paddle sends from{" "}
-                <code>noreply@paddle.com</code>). Still nothing, email us
-                and we sort it.
-              </p>
-            </a>
-          </section>
-
-          <footer className="thanks-page__status-row">
-            <span>14-day refund</span>
-            <span>Cancel anytime</span>
-          </footer>
-        </div>
-      </div>
-    </main>
-  );
-}
-
-function ArrowRight() {
-  return (
-    <svg
-      className="thanks-card__arrow"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <line x1="5" y1="12" x2="19" y2="12" />
-      <polyline points="13 6 19 12 13 18" />
-    </svg>
-  );
-}
+export default FreeNotePage;

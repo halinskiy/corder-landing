@@ -54,7 +54,7 @@ export default function DocsApiPage() {
             <p>
               The REST surface ships in phases alongside the cloud
               infrastructure. Order is firm; dates depend on the same auth
-              and billing work the Pro tier needs.
+              work the account features need.
             </p>
             <h3>Phase 3 (auth + read)</h3>
             <ul>
@@ -98,8 +98,7 @@ export default function DocsApiPage() {
             <h2>Current public endpoints</h2>
             <p>
               The only HTTP endpoint live today is the contact form
-              forwarder. It accepts a JSON post from{" "}
-              <Link href="/contact/sales/">/contact/sales/</Link> and
+              forwarder. It accepts a JSON post from getcorder.com and
               forwards the message to the maker through Resend.
             </p>
             <h3>

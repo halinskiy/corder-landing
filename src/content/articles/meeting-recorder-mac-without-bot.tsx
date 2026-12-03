@@ -90,12 +90,11 @@ export default function MeetingRecorderMacWithoutBot() {
       <p>Mostly where transcription runs and whether the audio is kept.</p>
       <ul>
         <li>
-          On your Mac: Corder (free plan), Anarlog (free plan, on supported Apple Silicon),
+          On your Mac: Corder, Anarlog (free plan, on supported Apple Silicon),
           Meetily, MacWhisper, Talat and Hedy (both by default), and Notta in Privacy Mode on Pro.
         </li>
         <li>
-          In the cloud: Granola and Jamie, Corder on Pro and Max, and most of the apps where the
-          bot is optional. Bluedot and Krisp host recordings but do not say in detail where
+          In the cloud: Granola and Jamie, and most of the apps where the bot is optional. Bluedot and Krisp host recordings but do not say in detail where
           transcription runs.
         </li>
         <li>

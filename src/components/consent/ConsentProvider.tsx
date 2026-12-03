@@ -44,9 +44,8 @@ export function openConsentBanner() {
  * Analytics AFTER the user clicks Accept. Decline keeps all three off
  * for the lifetime of that browser profile.
  *
- * Paddle.js is intentionally NOT gated: it ships no tracking cookie
- * and only mounts the checkout overlay on user-initiated click. It
- * remains in <head> in src/app/layout.tsx.
+ * Paddle.js is no longer loaded (2026-12-03: Corder is free, there is
+ * no checkout on the site).
  *
  * Storage: localStorage `corder_consent` -> "accepted" | "declined".
  * The banner re-appears if the user clears site data.

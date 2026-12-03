@@ -118,7 +118,7 @@ export function CaseView({ pairs }: { pairs: Pair[] }) {
 
       <hr className="section-divider" />
 
-      <section id="pricing" className="case-cta">
+      <section id="service" className="case-cta">
         <div className="page-container">
           <div className="case-fit">
           <h2 className="case-cta__heading">{t.cta.heading}</h2>

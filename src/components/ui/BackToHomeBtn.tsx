@@ -53,31 +53,30 @@ export function BackToHomeBtn() {
 
   /**
    * Prefer a real history "back" so the browser restores the previous
-   * scroll position (e.g. the user clicked "Get Pro" on /#pricing ->
-   * /checkout; back should land them exactly where they were, not at
-   * the top of the home page). Only fall back to a fresh navigation to
+   * scroll position (e.g. the user opened a legal page from the footer;
+   * back should land them exactly where they were, not at the top of
+   * the home page). Only fall back to a fresh navigation to
    * "/" when there is no in-app history to return to -- a direct deep
    * link, a fresh tab, or an arrival from an external referrer.
    */
-  // Checkout gets a fresh nav straight to pricing, never router.back():
-  // after a Google OAuth round-trip the history stack holds the sign-in
-  // step, so "back" would loop the user back into the login instead of out.
+  // Checkout gets a fresh nav home, never router.back(): it is only
+  // reached from older Mac app builds now, so there is nothing to go
+  // "back" to on this site.
   const isCheckout = pathname === "/checkout" || pathname === "/checkout/";
   // The case study is an OUTREACH landing: visitors arrive from a direct
   // link, so "back" would bounce them to LinkedIn/mail instead of Corder.
   // It gets a HOME affordance (house icon, fresh nav to /) instead.
   const isCase = pathname === "/case" || pathname === "/case/";
-  const backHref = isCheckout ? "/#pricing" : "/";
+  const backHref = "/";
 
   const handleBack = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (typeof window === "undefined") return;
-    // From checkout, let the <Link href="/#pricing"> navigate normally.
+    // From checkout, let the <Link href="/"> navigate normally.
     // From the case page, let the <Link href="/"> navigate normally too.
     if (isCheckout || isCase) return;
     // history.length > 1 means this tab has a previous entry to return
-    // to -- the normal /#pricing -> /checkout flow. router.back() lets
-    // the browser + Next restore the prior scroll position (and the
-    // #pricing anchor). A fresh tab / direct deep link has length 1, so
+    // to. router.back() lets the browser + Next restore the prior
+    // scroll position. A fresh tab / direct deep link has length 1, so
     // we let the <a href="/"> default fire and just go home.
     if (window.history.length > 1) {
       e.preventDefault();
