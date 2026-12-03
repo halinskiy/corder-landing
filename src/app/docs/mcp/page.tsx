@@ -98,7 +98,7 @@ export default function DocsMcpPage() {
               >
                 GitHub issue tracker
               </a>
-              , or write to <a href="mailto:hegona3@gmail.com">hegona3@gmail.com</a>.
+              , or write to <a href="mailto:hello@getcorder.com">hello@getcorder.com</a>.
             </p>
           </div>
         </div>

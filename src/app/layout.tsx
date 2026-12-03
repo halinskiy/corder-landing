@@ -11,6 +11,7 @@ import { Nav } from "@/components/sections/Nav";
 
 import { copy } from "@/content/copy";
 import { PADDLE_ENV, PADDLE_TOKEN } from "@/lib/paddle";
+import { PRIVATE_SECTIONS } from "@/lib/private-pages";
 
 import "./globals.css";
 
@@ -255,14 +256,13 @@ const SCROLL_RESTORATION_SCRIPT = `(function(){try{if('scrollRestoration' in his
 const TWQ_ID = process.env.NEXT_PUBLIC_TWQ_ID;
 const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
-// Paddle.js v2 init. Wrapped in DOMContentLoaded so the deferred
-// paddle.js external (see <script defer> below) has finished loading
-// before the init reads `window.Paddle`. Deferred scripts run BEFORE
-// DOMContentLoaded fires, so this listener is the safe place to
-// initialise. `eventCallback` forwards `checkout.completed` into
-// Plausible + Twitter pixel so the ad funnel can attribute the
-// conversion.
-const PADDLE_INIT_SCRIPT = `document.addEventListener("DOMContentLoaded",function(){try{Paddle.Environment.set(${JSON.stringify(PADDLE_ENV)});Paddle.Initialize({token:${JSON.stringify(PADDLE_TOKEN)},eventCallback:function(d){if(d&&d.name==="checkout.completed"){try{if(window.plausible)window.plausible("checkout_completed");if(window.twq)window.twq("event","tw-checkout-completed",{});}catch(e){}}}});}catch(e){console.error("Paddle init failed",e);}});`;
+// Paddle.js v2, loaded by a tiny inline loader instead of a static tag so
+// it never runs on the private pages (see src/lib/private-pages.ts). The
+// script is async and initialises in its own onload, which runs right after
+// the script executes, so `window.Paddle` is initialised by the time the
+// checkout poll sees it. `eventCallback` forwards `checkout.completed` into
+// Plausible + Twitter pixel so the ad funnel can attribute the conversion.
+const PADDLE_LOADER_SCRIPT = `(function(){var s=location.pathname.split("/")[1]||"";if(${JSON.stringify(PRIVATE_SECTIONS)}.indexOf(s)!==-1)return;var t=document.createElement("script");t.src="https://cdn.paddle.com/paddle/v2/paddle.js";t.async=true;t.onload=function(){try{Paddle.Environment.set(${JSON.stringify(PADDLE_ENV)});Paddle.Initialize({token:${JSON.stringify(PADDLE_TOKEN)},eventCallback:function(d){if(d&&d.name==="checkout.completed"){try{if(window.plausible)window.plausible("checkout_completed");if(window.twq)window.twq("event","tw-checkout-completed",{});}catch(e){}}}});}catch(e){console.error("Paddle init failed",e);}};document.head.appendChild(t);})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -312,17 +312,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Accept in the cookie banner. The TWQ_ID / PLAUSIBLE_DOMAIN
             env refs above are kept so the ConsentProvider can read
             them at runtime via process.env. */}
-        {/* Paddle.js v2 -- deferred so the external script stops
-            blocking parse + first paint. Saves ~200-400 ms TBT on
-            mobile per the 2026-05-27 SEO audit. The init script
-            below wraps its body in a DOMContentLoaded listener,
-            which fires AFTER the deferred external has executed,
-            so `window.Paddle` is guaranteed ready at init time.
-            Sandbox / production switch lives in `src/lib/paddle.ts`. */}
-        <script defer src="https://cdn.paddle.com/paddle/v2/paddle.js" />
+        {/* Paddle.js v2, skipped on /admin, /account and /verify. */}
         <script
           // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: PADDLE_INIT_SCRIPT }}
+          dangerouslySetInnerHTML={{ __html: PADDLE_LOADER_SCRIPT }}
         />
       </head>
       <body>

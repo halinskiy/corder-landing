@@ -100,7 +100,7 @@ export function CheckoutClient() {
   }, []);
 
   // ── Paddle. Open the inline checkout once we have a valid plan AND a
-  // signed-in user. Paddle.js is loaded with `defer` in app/layout.tsx,
+  // signed-in user. Paddle.js is loaded async by app/layout.tsx,
   // so poll briefly for window.Paddle on slow networks.
   const mountedRef = useRef(false);
   useEffect(() => {

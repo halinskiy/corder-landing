@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { isPrivatePath } from "@/lib/private-pages";
+
 const STORAGE_KEY = "corder_consent";
 const CLARITY_ID = "wxvv66xnvb";
 const DATA_SOURCE = "projects/corder-landing/src/components/consent/ConsentProvider.tsx";
@@ -99,9 +101,12 @@ export function ConsentProvider() {
   }, []);
 
   // Inject analytics ONCE when consent flips to accepted.
+  // Never on /admin, /account or /verify: those pages hold a session or
+  // an auth token, and a session recorder there would capture them.
   useEffect(() => {
     if (state !== "accepted") return;
     if (injectedRef.current) return;
+    if (isPrivatePath(window.location.pathname)) return;
     injectedRef.current = true;
     injectAnalytics();
   }, [state]);
