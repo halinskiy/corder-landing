@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Corder handles your audio, transcripts, and account data across the Mac app and getcorder.com. Processors, retention, GDPR rights.",
+    "How Corder handles your audio, transcripts, and account data across the Mac app and getcorder.com. Sub-processors, retention, GDPR rights.",
   alternates: { canonical: "/privacy-policy/" },
 };
 
@@ -15,15 +15,11 @@ const DATA_SOURCE =
  * Privacy Policy.
  *
  * Two distinct surfaces are covered: the Corder Mac app (which records
- * audio, transcribes it on the Mac and optionally syncs text to a
- * Corder account) and the marketing site getcorder.com (which uses
- * three analytics scripts after cookie consent). The policy spells out
- * which data flows where, who the processors are, what we retain, and
- * how you exercise GDPR rights.
- *
- * 2026-12-03: Corder went free. Transcription runs on the Mac for
- * everyone; cloud transcription (Groq, Workers AI, OpenAI) and Paddle
- * stay listed only for subscriptions bought before 3 December 2026.
+ * audio + transcribes + optionally syncs to a Corder-hosted cloud)
+ * and the marketing site getcorder.com (which uses three
+ * analytics scripts for the paid-ad funnel). The policy spells out
+ * which data flows where, who the sub-processors are, what we retain,
+ * and how you exercise GDPR rights.
  */
 export default function PrivacyPolicyPage() {
   return (
@@ -35,7 +31,7 @@ export default function PrivacyPolicyPage() {
       <div className="page-container py-16 md:py-24">
         <div className="mx-auto max-w-[1080px]">
             <h1 className="install-page__heading">Privacy Policy</h1>
-          <p className="install-page__sub">Last updated: 3 December 2026.</p>
+          <p className="install-page__sub">Last updated: 26 October 2026.</p>
 
           <div className="legal-body">
             <h2>Who runs Corder</h2>
@@ -51,64 +47,53 @@ export default function PrivacyPolicyPage() {
             <h2>What data, where it lives</h2>
             <p>
               Corder has two surfaces with separate data flows. The
-              sections below describe each in plain language.
+              tables below describe each in plain language.
             </p>
 
             <h3>1. The Mac app</h3>
             <p>
               The macOS application records audio that plays through
-              your speakers and your microphone, transcribes it on your
-              Mac, and saves the recording and the transcript on your
-              Mac. Corder is free. What else leaves your Mac depends on
-              whether you are signed in and on your settings.
+              your speakers and microphone, transcribes it, and saves a
+              transcript + summary. What happens to that data depends
+              on whether you are signed in, and on your tier.
             </p>
 
-            <h4>On your Mac, with or without an account</h4>
+            <h4>Without an account</h4>
             <ul>
               <li>
-                Recordings (audio and optional screen video), transcripts
-                and the application database live on your Mac, under{" "}
-                <code>~/Library/Application Support/Corder/</code>, until
-                you delete them.
+                Recordings, transcripts and the application database live
+                only on your Mac, under{" "}
+                <code>~/Library/Application Support/Corder/</code>.
               </li>
               <li>
                 Transcription runs on your Mac with a local Whisper model
-                (OpenAI Whisper large-v3-turbo, running through WhisperKit).
-                The model, about 1.5 GB, is downloaded once from Hugging
-                Face on first launch. The audio is not uploaded for
-                transcription.
-              </li>
-              <li>
-                Speaker labels (who said what) are also worked out on your
-                Mac.
+                (a one-time 1.5 GB download). Meeting content stays on your
+                Mac unless you choose a cloud feature after signing in.
+                Without an account, the app connects to download the model,
+                check for updates and fetch news from our Cloudflare Worker.
               </li>
               <li>
                 Without an account the app keeps two recordings at a time;
-                delete one to record another. Without an account it
-                connects only to download the model, check for updates,
-                fetch news from our Cloudflare Worker, send the usage
-                counts described under Diagnostics if you leave them on,
-                and send a bug report when you click to send one.
+                delete one to record another.
               </li>
               <li>
                 When Corder detects a call it keeps a few seconds of
-                audio from before you press Record. That buffer
+                audio from before you press Record (pre-roll). That buffer
                 stays on this Mac, becomes part of the recording only if
                 you start one, and is discarded otherwise.
               </li>
             </ul>
 
-            <h4>With a free account</h4>
+            <h4>With an account (Free, Pro and Max)</h4>
             <ul>
               <li>
                 Sync transcripts is on by default. It copies transcript
                 text, speaker labels, titles, summaries, chapters and meeting
-                metadata to your account in Supabase (EU region, Ireland).
-                You can turn it off in Settings to stop content sync and
-                sharing. Data already uploaded stays on the server until
-                you delete the meeting or account. Generating titles,
-                summaries or chapters does not require storing them in
-                Supabase.
+                metadata to your account in Supabase. You can turn it off
+                in Settings to stop content sync and sharing. Data already
+                uploaded stays on the server until you delete the meeting
+                or account. Generating titles, summaries or chapters does
+                not require storing them in Supabase.
               </li>
               <li>
                 Auto titles is on by default and can be turned off in
@@ -118,31 +103,40 @@ export default function PrivacyPolicyPage() {
                 Audio is not sent to generate titles.
               </li>
               <li>
-                Summaries and chapters are written by Google Gemini, through
-                our Worker, from the transcript text. Audio is never sent.
-                In Settings, Advanced, Summaries you can pick a local model
-                served by Ollama or LM Studio on your Mac instead. The
-                local option also works without an account, sends text only
-                to a loopback address on your Mac, and does not fall back to
-                a cloud model.
+                Summaries and chapters can use Google Gemini through our
+                Worker, or a local model served by LM Studio, Ollama or
+                llama.cpp on your Mac. The local option also works without
+                an account and sends text only to a loopback address on
+                your Mac. It does not fall back to a cloud model.
               </li>
               <li>
-                Local only, in Settings, Advanced, works with or without an
-                account. It blocks every cloud feature, including sync,
-                titles, sharing, news and diagnostics. Only the transcription
-                model download and app updates may connect. Summaries and
-                chapters use your local model if you set one.
+                Local only in Settings works with or without an account.
+                It blocks cloud connections, including
+                sync, titles and news. Only on-device Whisper
+                model downloads and app updates may connect externally.
+                Transcription stays local without cloud fallback. Summaries
+                and chapters use your configured local model.
               </li>
               <li>
-                Audio leaves your Mac only when you share a meeting (below),
-                when a subscription bought before 3 December 2026 uses
-                cloud transcription (below), or through a legacy audio
-                backup option, off by default and not shown in Settings,
-                which uploads recordings to Supabase when enabled.
+                Audio stays on your Mac during local transcription. Share
+                uploads a compressed copy when audio is available. Cloud
+                transcription sends audio chunks through our Worker to a
+                transcription provider. A legacy audio backup option, off
+                by default and not shown in Settings, can also upload
+                recordings to Supabase when enabled.
+              </li>
+              <li>
+                On the Free tier transcription still runs on your Mac. Two
+                exceptions send the audio of that one recording to our cloud
+                transcription provider instead, up to 2 hours of audio a
+                month: when the on-device model is not ready or cannot run on
+                your Mac, and when your Mac decodes far slower than real
+                time. The audio chunks are used to make the transcript and
+                discarded right after.
               </li>
             </ul>
 
-            <h4>Sharing a meeting (optional, with an account)</h4>
+            <h4>Sharing a meeting (optional, any tier with an account)</h4>
             <ul>
               <li>
                 Nothing is shared until you click Share on a specific
@@ -163,40 +157,7 @@ export default function PrivacyPolicyPage() {
               </li>
             </ul>
 
-            <h4>Diagnostics and bug reports</h4>
-            <ul>
-              <li>
-                Usage counts are on by default and can be switched off in
-                Settings (Help improve Corder). Once a day the app sends
-                counts such as recordings made and audio capture failures,
-                with the app and macOS version, the Mac model, its memory
-                and your account tier, to our Cloudflare Worker. They are
-                tied to a random installation ID, or to a hash of your email
-                when you are signed in. Meeting content (audio, transcripts,
-                titles, speaker names) is never included.
-              </li>
-              <li>
-                A bug report is sent only when you click to send one. It
-                carries the end of the app log and goes to our Cloudflare
-                Worker.
-              </li>
-            </ul>
-
-            <h4>Updates</h4>
-            <ul>
-              <li>
-                The app checks for new versions with Sparkle, which reads an
-                update feed hosted on GitHub Pages. The check sends no
-                meeting content.
-              </li>
-            </ul>
-
-            <h4>Subscriptions bought before 3 December 2026</h4>
-            <p>
-              Corder no longer sells subscriptions. Pro and Max
-              subscriptions bought before 3 December 2026 keep working as
-              before until you cancel them, including cloud transcription:
-            </p>
+            <h4>Pro and Max tiers (cloud transcription)</h4>
             <ul>
               <li>
                 Audio chunks are uploaded from your Mac to our Cloudflare
@@ -217,18 +178,13 @@ export default function PrivacyPolicyPage() {
                 of a call (25 hours a month on Pro, 250 on Max). The meter is
                 a running total, not a copy of the audio.
               </li>
-              <li>
-                Billing, tax and invoices for these subscriptions are handled
-                by Paddle, our merchant of record.
-              </li>
             </ul>
 
             <h3>2. The marketing site (getcorder.com)</h3>
             <p>
-              The site is a static export hosted on GitHub Pages. After you
-              accept the cookie banner it loads up to three third party
-              analytics scripts. None of these see anything that happens
-              inside the Mac app.
+              The site is a static export hosted on GitHub Pages. It loads up to
+              three third-party analytics scripts. None of these see
+              anything that happens inside the Mac app.
             </p>
             <ul>
               <li>
@@ -239,19 +195,19 @@ export default function PrivacyPolicyPage() {
               </li>
               <li>
                 <strong>Plausible Analytics</strong> for aggregate
-                pageview and event counts. Plausible sets no cookies and
+                pageview and event counts. Plausible is cookie-less and
                 runs on EU servers. No personal data is collected.
               </li>
               <li>
-                <strong>X (Twitter) Conversion Pixel</strong> when an
-                ad campaign is live. Used for conversion attribution.
-                You can opt out via X privacy settings.
+                <strong>X (Twitter) Conversion Pixel</strong> when a
+                paid ad campaign is live. Used for conversion
+                attribution. You can opt out via X privacy settings.
               </li>
             </ul>
 
-            <h2>Processors</h2>
+            <h2>Sub-processors</h2>
             <p>
-              We use the following third party services to operate
+              We use the following third-party services to operate
               Corder. Each is covered by the Data Processing Agreement
               that the provider publishes under its standard terms
               (for example,{" "}
@@ -267,7 +223,7 @@ export default function PrivacyPolicyPage() {
             <table className="legal-table">
               <thead>
                 <tr>
-                  <th>Processor</th>
+                  <th>Sub-processor</th>
                   <th>Purpose</th>
                   <th>Region</th>
                 </tr>
@@ -275,48 +231,43 @@ export default function PrivacyPolicyPage() {
               <tbody>
                 <tr>
                   <td>Supabase</td>
-                  <td>Accounts and sign in, Postgres database (synced transcripts, titles, summaries, chapters and metadata), storage for shared audio</td>
+                  <td>Auth, Postgres database (transcripts, summaries, metadata for signed-in users), object storage for shared audio</td>
                   <td>EU (Ireland)</td>
                 </tr>
                 <tr>
-                  <td>Google Cloud (Gemini API)</td>
-                  <td>Titles, summaries and chapters from transcript text (with an account, unless you use a local model or Local only)</td>
-                  <td>Global (Google&apos;s default region routing)</td>
-                </tr>
-                <tr>
-                  <td>Cloudflare</td>
-                  <td>DNS, CDN and Workers for our API: titles and summaries relay, share links, news, diagnostics and bug reports. For subscriptions bought before 3 December 2026 also Workers AI transcription overflow and usage metering (D1)</td>
-                  <td>Global edge</td>
-                </tr>
-                <tr>
-                  <td>Hugging Face</td>
-                  <td>One time download of the transcription model</td>
-                  <td>Global CDN</td>
-                </tr>
-                <tr>
-                  <td>GitHub Pages</td>
-                  <td>Static hosting for getcorder.com and the app update feed</td>
-                  <td>Global edge</td>
-                </tr>
-                <tr>
-                  <td>Resend</td>
-                  <td>Transactional email (sign in links for getcorder.com, receipts, product updates you opt into)</td>
-                  <td>United States</td>
-                </tr>
-                <tr>
                   <td>Groq</td>
-                  <td>Cloud transcription, only for subscriptions bought before 3 December 2026</td>
+                  <td>Cloud transcription (paid tiers, and the Free-tier exceptions above)</td>
                   <td>United States</td>
                 </tr>
                 <tr>
                   <td>OpenAI</td>
-                  <td>Transcription fallback (whisper-1) and transcript polish (gpt-4o-mini), only for subscriptions bought before 3 December 2026</td>
+                  <td>Transcription fallback (whisper-1) and transcript polish (gpt-4o-mini), paid tiers</td>
                   <td>United States</td>
                 </tr>
                 <tr>
+                  <td>Google Cloud (Gemini API)</td>
+                  <td>Auto titles when enabled, and cloud summaries and chapters (with an account)</td>
+                  <td>Global (Google&apos;s default region routing)</td>
+                </tr>
+                <tr>
                   <td>Paddle</td>
-                  <td>Billing, tax handling and invoicing, only for subscriptions bought before 3 December 2026. No new purchases</td>
+                  <td>Payments, billing, tax handling, invoicing</td>
                   <td>EU + United States</td>
+                </tr>
+                <tr>
+                  <td>Resend</td>
+                  <td>Transactional email (one-time sign-in links for getcorder.com, receipts, product updates)</td>
+                  <td>United States</td>
+                </tr>
+                <tr>
+                  <td>Cloudflare</td>
+                  <td>DNS, Workers, CDN for api.getcorder.com, Workers AI transcription overflow, usage metering (D1)</td>
+                  <td>Global edge</td>
+                </tr>
+                <tr>
+                  <td>GitHub Pages</td>
+                  <td>Static hosting for getcorder.com</td>
+                  <td>Global edge</td>
                 </tr>
                 <tr>
                   <td>Microsoft Clarity</td>
@@ -330,7 +281,7 @@ export default function PrivacyPolicyPage() {
                 </tr>
                 <tr>
                   <td>X (Twitter)</td>
-                  <td>Conversion pixel (when ads are live)</td>
+                  <td>Conversion pixel (when paid ads are live)</td>
                   <td>United States</td>
                 </tr>
               </tbody>
@@ -338,27 +289,30 @@ export default function PrivacyPolicyPage() {
 
             <h2>Account data</h2>
             <p>
-              If you create an account we store: your email address, your
-              display name (which you choose, can edit anytime, and
-              defaults to the first part of your email), an opaque
-              internal user id, the status of any subscription bought
-              before 3 December 2026, and meeting content uploaded while
-              Sync transcripts is on (transcripts, titles, summaries,
-              chapters, speaker labels and metadata). Shared audio and any
-              recordings uploaded through the legacy backup option are
-              stored separately. In the Mac app you sign in with email and
-              password or with Google; on getcorder.com with Google or a
-              sign in link sent to your email. We use your email for those
-              links, receipts for existing subscriptions, and any product
-              update emails you opt into. We do not sell, rent, or share
-              this data with anyone outside the processors named above.
+              If you create an account on getcorder.com we store: your
+              email address, your display name (which you choose, can
+              edit anytime, and defaults to the local part of your
+              email), an opaque internal user id, your subscription
+              status, and meeting content uploaded while Sync transcripts
+              is on (transcripts, titles, summaries, chapters, speaker labels
+              and metadata). Shared audio and any recordings uploaded through
+              the legacy backup option are stored separately. Cloud
+              transcription also sends audio to a provider as described
+              above. In the Mac app you sign in with
+              email and password or with Google; on getcorder.com with
+              Google or a one-time sign-in link sent to your email. We use
+              your email for those links, receipts, and any optional
+              product-update emails you opt into in your account
+              preferences. We do not sell, rent, or share this data
+              with anyone outside the sub-processors named above.
             </p>
 
             <h2>Data retention</h2>
             <ul>
               <li>
-                <strong>Recordings and transcripts on your Mac:</strong>{" "}
-                kept until you delete them, in Corder or in Finder.
+                <strong>Audio chunks at our cloud transcription tier:</strong>{" "}
+                discarded immediately after the transcript is produced,
+                at most within 48 hours.
               </li>
               <li>
                 <strong>Transcripts, summaries, meeting metadata in
@@ -377,34 +331,28 @@ export default function PrivacyPolicyPage() {
                 the last share.
               </li>
               <li>
-                <strong>Audio chunks sent for cloud transcription
-                (subscriptions bought before 3 December 2026):</strong>{" "}
-                discarded immediately after the transcript is produced,
-                at most within 48 hours.
-              </li>
-              <li>
                 <strong>Account row, after you click Delete account:
                 </strong> deletion happens from inside the Mac app
-                (Profile menu, then Delete account, confirmation
-                prompt) or from your account page on getcorder.com. With
-                cloud access allowed, the app removes rows tied to your
-                user id (meetings cascade to speakers, segments, summaries,
-                recording metadata) and deletes the recording files stored
-                under your user id; shared audio copies expire with their
-                links. Deleting the account from the Mac app does not
-                cancel a subscription bought before 3 December 2026: cancel
-                it first under Manage subscription, or delete the account
-                from your account page on getcorder.com, which cancels the
-                subscription as well. Your email is unsubscribed from every
-                list. A residual empty auth row may remain in our identity
-                provider (Supabase auth.users) until a scheduled cleanup
-                removes it; that row contains no personal data after the
-                deletion above.
+                (Profile menu &rarr; Delete account, confirmation
+                prompt). With cloud access allowed, the app removes rows tied
+                to your user id (meetings cascade to speakers,
+                segments, summaries, recording metadata) and deletes
+                the recording files stored under your user id; shared
+                audio copies expire with their links. Deleting the
+                account from the Mac app does not cancel a paid
+                subscription yet: cancel it first under Manage
+                subscription, or delete the account from your account
+                page on getcorder.com, which cancels the subscription
+                as well. Your email is unsubscribed from every list. A residual
+                empty auth row may remain in our identity provider
+                (Supabase auth.users) until a scheduled cleanup
+                removes it; that row contains no personal data after
+                the deletion above.
               </li>
               <li>
-                <strong>Billing records (Paddle), for subscriptions bought
-                before 3 December 2026:</strong> retained by Paddle for 7
-                years to meet tax law in their jurisdictions.
+                <strong>Billing records (Paddle):</strong> retained by
+                Paddle for 7 years to meet tax law in their
+                jurisdictions.
               </li>
               <li>
                 <strong>Web analytics (Clarity, Plausible, X pixel):
@@ -420,10 +368,9 @@ export default function PrivacyPolicyPage() {
                 transcripts, summaries, or any derived data.
               </li>
               <li>
-                No training of any AI model on your data by us. Google
-                Gemini (for titles, summaries and chapters) and, for
-                subscriptions bought before 3 December 2026, Groq,
-                Cloudflare Workers AI and OpenAI (for transcription)
+                No training of any AI model on your data by us. The
+                providers we forward chunks to (Groq, Cloudflare Workers AI
+                and OpenAI for transcription, Google Gemini for summaries)
                 receive only what is needed for that one job under their
                 API terms, and we grant none of them any right to train
                 on it.
@@ -432,7 +379,7 @@ export default function PrivacyPolicyPage() {
                 No advertising profiles built from your meetings.
               </li>
               <li>
-                No third party bot is added to your calls. The other
+                No third-party bot is added to your calls. The other
                 participants see nothing different in their attendee
                 list.
               </li>
@@ -446,29 +393,29 @@ export default function PrivacyPolicyPage() {
               <li>
                 <strong>Access</strong> your data. Email
                 hello@getcorder.com with the subject &quot;Data export
-                request&quot; and we will send you a copy in JSON within
-                30 days.
+                request&quot; and we will send a machine-readable copy
+                within 30 days.
               </li>
               <li>
-                <strong>Correct</strong> inaccurate data. Your display
-                name can be edited in <a href="/account">/account</a>;
-                for anything else, email us.
+                <strong>Correct</strong> inaccurate data. Most fields
+                (name, email, notification prefs) are editable directly
+                in <a href="/account">/account</a>; for the rest,
+                email us.
               </li>
               <li>
                 <strong>Delete</strong> your data (right to be
                 forgotten). Open the Corder Mac app, click your
-                profile in the top right corner, then Delete account, or
-                use Delete account on your account page on getcorder.com.
-                The app sends an account deletion request when cloud access
-                is allowed. Individual meetings can also be deleted one by
-                one from the Library, with cloud deletion deferred in Local
-                only as described above.
+                profile in the top-right, then Delete account. The
+                app sends an account deletion request when cloud access is
+                allowed. Individual meetings can also be deleted one-by-one
+                from the Library, with cloud deletion deferred in Local only
+                as described above.
               </li>
               <li>
                 <strong>Port</strong> your data to another service.
                 Same export request channel as Access; the export is
                 JSON for the database and a folder of files for any
-                synced transcripts and uploaded audio.
+                cloud-synced audio + transcripts.
               </li>
               <li>
                 <strong>Restrict</strong> processing or{" "}
@@ -490,11 +437,11 @@ export default function PrivacyPolicyPage() {
               cookie to function.
             </p>
             <p>
-              Analytics, only after you accept: Microsoft Clarity sets a
-              first party cookie for session continuity. Plausible sets
-              no cookies. The X pixel sets a third party cookie when
-              loaded. You can also block these via browser settings or a
-              tracker blocker; the site still works without them.
+              Analytics: Microsoft Clarity sets a first-party cookie
+              for session continuity. Plausible is cookie-less. The X
+              pixel sets a third-party cookie when loaded. You can
+              block these via browser settings or a tracker blocker;
+              the site still works without them.
             </p>
 
             <h2>Children</h2>

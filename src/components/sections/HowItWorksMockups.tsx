@@ -422,10 +422,10 @@ function LibraryMeetingMock() {
             active
           />
           <MeetingItem
-            title="Quarterly checkpoint"
+            title="Pricing checkpoint"
             duration="4m 12s"
             people={3}
-            preview="Conversion stayed above forecast."
+            preview="The 49 dollar tier still converts above plan."
           />
           <div className="hl-sidebar-section-label">This week</div>
           <MeetingItem
@@ -530,8 +530,8 @@ function LibraryMeetingMock() {
                   name="I"
                   isSelf
                 >
-                  Yes, and conversion on it stayed above forecast. I will share
-                  the numbers right after the call so we can decide on the
+                  Yes, and conversion on it stayed above plan. I will share the
+                  pricing draft right after the call so we can decide on the
                   next round.
                 </SegmentGroup>
                 <SegmentGroup

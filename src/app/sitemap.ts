@@ -14,8 +14,8 @@ import { ARTICLES } from "@/content/articles/registry";
  * dates are real in CI; without history the entry simply has no lastmod.
  *
  * Pages marked noindex (install, login, signup, checkout, thanks, verify,
- * account, contact/sales) stay out on purpose. `dynamic = force-static` is
- * required for `output: "export"`.
+ * account) stay out on purpose. `dynamic = force-static` is required for
+ * `output: "export"`.
  */
 export const dynamic = "force-static";
 
@@ -51,6 +51,7 @@ const ROUTES: Route[] = [
   { path: "/docs/mcp/", sources: ["src/app/docs/mcp"], changeFrequency: "monthly", priority: 0.5 },
   { path: "/docs/api/", sources: ["src/app/docs/api"], changeFrequency: "monthly", priority: 0.5 },
   { path: "/contact/", sources: ["src/app/contact/page.tsx"], changeFrequency: "yearly", priority: 0.5 },
+  { path: "/contact/sales/", sources: ["src/app/contact/sales"], changeFrequency: "yearly", priority: 0.4 },
   { path: "/privacy-policy/", sources: ["src/app/privacy-policy"], changeFrequency: "yearly", priority: 0.4 },
   { path: "/refunds/", sources: ["src/app/refunds"], changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms/", sources: ["src/app/terms"], changeFrequency: "yearly", priority: 0.3 },

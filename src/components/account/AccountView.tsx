@@ -108,7 +108,7 @@ export function AccountView() {
       <div className="acct" data-source={DATA_SOURCE}>
         <ProfileCard me={me} token={token} onNameSaved={(n) => setMe({ ...me, name: n })} />
         <PlanCard me={me} token={token} />
-        {(me.tier !== "free" || txns.length > 0) && <BillingCard txns={txns} />}
+        <BillingCard txns={txns} />
         <DeleteCard token={token} />
       </div>
     </>
@@ -335,27 +335,27 @@ function PlanCard({ me, token }: { me: Me; token: string | null }) {
         </div>
       )}
 
-      {me.tier === "free" ? (
+      {me.tier === "free" && (
         <p className="acct-line acct-line--muted">
-          Corder is free. Transcription runs on your Mac.
+          You are on the free plan. Transcription runs on your Mac.
         </p>
-      ) : (
-        <>
-          <p className="acct-line acct-line--muted">
-            Corder is free now. Your subscription keeps working as before
-            until you cancel it.
-          </p>
-          <div className="acct-actions">
-            <button
-              className="acct-btn acct-btn--outline"
-              onClick={openPortal}
-              disabled={opening}
-            >
-              {opening ? "Opening…" : "Manage subscription"}
-            </button>
-          </div>
-        </>
       )}
+
+      <div className="acct-actions">
+        {me.tier === "free" ? (
+          <a href="/#pricing" className="cta-pill cta-pill--primary acct-btn">
+            Upgrade
+          </a>
+        ) : (
+          <button
+            className="acct-btn acct-btn--outline"
+            onClick={openPortal}
+            disabled={opening}
+          >
+            {opening ? "Opening…" : "Manage subscription"}
+          </button>
+        )}
+      </div>
       {err && <p className="acct-err">{err}</p>}
     </section>
   );
@@ -501,7 +501,8 @@ function AccountSignIn() {
     <section className="acct-card acct-signin" data-source={DATA_SOURCE}>
       <h2 className="acct-card__title">Sign in</h2>
       <p className="acct-line acct-line--muted">
-        Sign in with the account you use in the Corder app.
+        Sign in with the account you use in the Corder app to manage your
+        subscription.
       </p>
       <button
         className="cta-pill checkout-page__google-btn acct-btn inline-flex items-center justify-center gap-2"
@@ -557,7 +558,7 @@ function formatMoney(total: string | null, currency: string | null): string {
   if (!total) return "n/a";
   // Paddle grand_total is a minor-unit integer string (e.g. "1400" = $14.00).
   const n = Number(total);
-  if (Number.isNaN(n)) return "n/a";
+  if (Number.isNaN(n)) return "—";
   const amount = (n / 100).toFixed(2);
   const cur = currency ?? "USD";
   return `${cur} ${amount}`;

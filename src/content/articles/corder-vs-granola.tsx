@@ -65,19 +65,22 @@ export default function CorderVsGranola() {
           cannot be transcribed again.
         </li>
         <li>
-          You want transcription to run on your Mac. In Corder a local Whisper model writes the
-          transcript, and the audio is not uploaded for it. Granola streams audio to its
-          transcription provider in real time.
+          You want transcription to run on your Mac. On the free Corder plan a local Whisper model
+          does the work and the audio stays on the Mac. (If your Mac cannot run the model fast
+          enough, that recording may be transcribed in the cloud instead, up to 2 hours a month,
+          and only when you are signed in.) Granola streams audio to its transcription provider in
+          real time.
         </li>
         <li>
-          You want free without a history window. Corder is free, has no cap on transcription with
-          a free account, and keeps every recording until you delete it. The free Granola plan
-          shows notes from the last 30 days and locks older ones until you upgrade, though CSV
-          export still works for them.
+          You want a free plan without a history window. Corder Free has no cap on transcription
+          and keeps every recording until you delete it. The free Granola plan shows notes from
+          the last 30 days and locks older ones until you upgrade, though CSV export still works
+          for them.
         </li>
         <li>
-          You would rather not pay. Corder is free for everyone and has no paid plan. Granola
-          Business is $14 per user a month, as of December 2026.
+          You want to pay less. Corder Pro is $3 a month or $29 a year at the launch price, with 25
+          hours of cloud transcription a month. Granola Business is $14 per user a month, as of
+          December 2026.
         </li>
         <li>
           You want code you can read. Corder is open source under GPL-3.0 and is written in Swift
@@ -111,10 +114,9 @@ export default function CorderVsGranola() {
 
       <h2>Is Corder free like Granola?</h2>
       <p>
-        Yes, and Corder has no paid plan at all. With a free account it transcribes on your Mac
-        without a cap. Titles, sync and sharing need a connection, and so do summaries unless you
-        pick a local model for them. Granola Basic is free with AI notes and chat, and shows your
-        last 30 days of notes.
+        Yes, but the free plans are different. Corder Free transcribes on your Mac without a cap
+        and needs a free account; titles, summaries and sharing need a connection. Granola Basic
+        is free with AI notes and chat, and shows your last 30 days of notes.
       </p>
 
       <h2>Does Granola keep a recording of my meeting?</h2>

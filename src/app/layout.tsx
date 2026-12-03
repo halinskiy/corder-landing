@@ -10,6 +10,7 @@ import { BackToHomeBtn } from "@/components/ui/BackToHomeBtn";
 import { Nav } from "@/components/sections/Nav";
 
 import { copy } from "@/content/copy";
+import { PADDLE_ENV, PADDLE_TOKEN } from "@/lib/paddle";
 
 import "./globals.css";
 
@@ -152,11 +153,49 @@ const JSON_LD = {
       license: "https://www.gnu.org/licenses/gpl-3.0.html",
       isAccessibleForFree: true,
       featureList: copy.features.cells.map((c) => c.heading).join(", "),
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-      },
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Free",
+          price: "0",
+          priceCurrency: "USD",
+          category: "free",
+          description:
+            "Unlimited transcription on your Mac, speaker labels, summaries and chapters, searchable transcript.",
+        },
+        {
+          "@type": "Offer",
+          name: "Pro Monthly",
+          price: "3",
+          priceCurrency: "USD",
+          description:
+            "Cloud transcription, 25 hours of audio a month, priority support. Launch price, $3 a month.",
+        },
+        {
+          "@type": "Offer",
+          name: "Pro Annual",
+          price: "29",
+          priceCurrency: "USD",
+          description:
+            "Launch price, $29 billed yearly. Works out to $2.42 a month.",
+        },
+        {
+          "@type": "Offer",
+          name: "Max Monthly",
+          price: "7",
+          priceCurrency: "USD",
+          description:
+            "Cloud transcription, 250 hours of audio a month, dedicated support, early access. Launch price, $7 a month.",
+        },
+        {
+          "@type": "Offer",
+          name: "Max Annual",
+          price: "69",
+          priceCurrency: "USD",
+          description:
+            "Launch price, $69 billed yearly. Works out to $5.75 a month.",
+        },
+      ],
     },
     {
       "@type": "Organization",
@@ -216,6 +255,15 @@ const SCROLL_RESTORATION_SCRIPT = `(function(){try{if('scrollRestoration' in his
 const TWQ_ID = process.env.NEXT_PUBLIC_TWQ_ID;
 const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 
+// Paddle.js v2 init. Wrapped in DOMContentLoaded so the deferred
+// paddle.js external (see <script defer> below) has finished loading
+// before the init reads `window.Paddle`. Deferred scripts run BEFORE
+// DOMContentLoaded fires, so this listener is the safe place to
+// initialise. `eventCallback` forwards `checkout.completed` into
+// Plausible + Twitter pixel so the ad funnel can attribute the
+// conversion.
+const PADDLE_INIT_SCRIPT = `document.addEventListener("DOMContentLoaded",function(){try{Paddle.Environment.set(${JSON.stringify(PADDLE_ENV)});Paddle.Initialize({token:${JSON.stringify(PADDLE_TOKEN)},eventCallback:function(d){if(d&&d.name==="checkout.completed"){try{if(window.plausible)window.plausible("checkout_completed");if(window.twq)window.twq("event","tw-checkout-completed",{});}catch(e){}}}});}catch(e){console.error("Paddle init failed",e);}});`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
@@ -238,6 +286,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {PLAUSIBLE_DOMAIN && (
           <link rel="preconnect" href="https://plausible.io" crossOrigin="" />
         )}
+        {/* Paddle CDN -- preconnect saves TLS handshake on the first
+            checkout-open click. The checkout iframe pulls from
+            buy.paddle.com / buy.sandbox.paddle.com depending on env. */}
+        <link rel="preconnect" href="https://cdn.paddle.com" crossOrigin="" />
+        <link rel="preconnect" href="https://buy.paddle.com" crossOrigin="" />
+        <link rel="preconnect" href="https://buy.sandbox.paddle.com" crossOrigin="" />
         {/* Structured data: SoftwareApplication + Organization + WebSite.
          * Inline before scripts so Googlebot encounters it early in HEAD. */}
         <script
@@ -258,6 +312,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Accept in the cookie banner. The TWQ_ID / PLAUSIBLE_DOMAIN
             env refs above are kept so the ConsentProvider can read
             them at runtime via process.env. */}
+        {/* Paddle.js v2 -- deferred so the external script stops
+            blocking parse + first paint. Saves ~200-400 ms TBT on
+            mobile per the 2026-05-27 SEO audit. The init script
+            below wraps its body in a DOMContentLoaded listener,
+            which fires AFTER the deferred external has executed,
+            so `window.Paddle` is guaranteed ready at init time.
+            Sandbox / production switch lives in `src/lib/paddle.ts`. */}
+        <script defer src="https://cdn.paddle.com/paddle/v2/paddle.js" />
+        <script
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: PADDLE_INIT_SCRIPT }}
+        />
       </head>
       <body>
         <PauseOffscreen />

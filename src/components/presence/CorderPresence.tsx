@@ -206,7 +206,7 @@ function CorderPresenceCorner() {
 // Corner body — orb (state B) and download card (state C) as ONE element.
 //
 // Orb: 56x56 (48 mobile) accent circle bottom-right; clicking smooth-scrolls
-// to the FAQ, past the form-zone sentinel, so it unfolds into the card. Card: the orb unfolds into the download card at the same inset
+// to Pricing. Card: the orb unfolds into the download card at the same inset
 // once the user crosses the form-zone sentinel, and folds back to the orb
 // when they scroll back up. Same `layoutId` as the Hero/HIW window, so the
 // window still FLIPs into the corner when this mounts.
@@ -283,7 +283,7 @@ function CorderPresenceCornerBody({ isCard }: { isCard: boolean }) {
 
   const handleOrbClick = () => {
     if (typeof document === "undefined") return;
-    const target = document.getElementById("faq");
+    const target = document.getElementById("pricing");
     if (target) {
       target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -351,7 +351,7 @@ function CorderPresenceCornerBody({ isCard }: { isCard: boolean }) {
       data-source={DATA_SOURCE_PROVIDER}
       data-tokens="color-bg,color-border,color-text,color-accent,radius-window,font-serif,font-sans"
       role={isCard ? "region" : "button"}
-      aria-label={isCard ? "Download Corder" : "Jump to download"}
+      aria-label={isCard ? "Download Corder" : "Jump to Pricing and download"}
       tabIndex={isCard ? undefined : 0}
       onClick={isCard ? undefined : handleOrbClick}
       onKeyDown={

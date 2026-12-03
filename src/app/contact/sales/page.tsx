@@ -1,41 +1,82 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
+import { ContactForm } from "@/components/contact/ContactForm";
+import { copy } from "@/content/copy";
+
 const DATA_SOURCE = "projects/corder-landing/src/app/contact/sales/page.tsx";
 
 export const metadata: Metadata = {
-  title: "Corder is free",
-  description: "Corder has no paid plans, so there is nothing to sell. Questions go through the contact page.",
+  title: "Corder for teams",
+  description:
+    "Talk to the maker about deploying Corder across a team. Seats, tools, timeline.",
   alternates: { canonical: "/contact/sales/" },
-  robots: { index: false, follow: true },
 };
 
 /**
- * /contact/sales -- was the team sales form. Corder has no paid plans
- * since 3 December 2026, so the page stays only for old links: a short
- * note that points to /contact/. Out of the sitemap and unlinked.
+ * /contact/sales -- team / sales contact form.
+ *
+ * Same .install-page shell + 1080 px page width as /install, /contact,
+ * /thanks. The form column is capped narrower (560 px) inside that
+ * shell because text inputs read better at a comfortable width, not at
+ * the full page span. Back-to-contact is a ghost cta-pill that sits to
+ * the LEFT of the Send button at the bottom of the form (handed into
+ * ContactForm via the secondaryAction prop).
  */
 export default function SalesContactPage() {
+  const { sales } = copy.contact;
+
   return (
-    <main data-component="SalesContactPage" data-source={DATA_SOURCE} className="install-page install-page--note">
+    <main
+      data-component="SalesContactPage"
+      data-source={DATA_SOURCE}
+      data-tokens="color-bg,color-text,color-text-muted,color-border,color-accent,radius-window,radius-pill,font-serif,font-sans"
+      className="install-page"
+    >
       <div className="page-container py-16 md:py-24">
         <div className="install-page__inner mx-auto max-w-[1080px]">
-          <h1 className="install-page__heading">Corder is free</h1>
+            <h1 className="install-page__heading">{sales.title}</h1>
           <p className="install-page__sub install-page__sub--multi">
-            There is nothing to sell. For questions, use the contact page.
+            {sales.subhead}
           </p>
 
-          <div className="install-page__footer-actions">
-            <Link
-              href="/contact/"
-              className="cta-pill cta-pill--primary inline-flex h-14 w-full md:w-auto md:min-w-[260px] items-center justify-center rounded-[var(--radius-pill)] px-7 md:px-9 text-[17px] font-medium"
-              data-track-event="sales_to_contact_click"
-            >
-              Contact
-            </Link>
+          <div className="mx-auto w-full max-w-[560px]">
+            <ContactForm
+              copy={sales}
+              secondaryAction={
+                <Link
+                  href="/contact/"
+                  className="contact-form__back cta-pill cta-pill--ghost inline-flex h-12 w-full items-center justify-center gap-2 rounded-[var(--radius-pill)] px-5 text-[15px] font-medium sm:w-auto sm:min-w-[160px]"
+                  data-track-event="sales_back_to_contact_click"
+                >
+                  <ArrowLeft />
+                  <span>Back to contact</span>
+                </Link>
+              }
+            />
           </div>
         </div>
       </div>
     </main>
+  );
+}
+
+function ArrowLeft() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      style={{ flexShrink: 0 }}
+    >
+      <path d="M19 12H5" />
+      <path d="m11 18-6-6 6-6" />
+    </svg>
   );
 }

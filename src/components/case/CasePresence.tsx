@@ -109,7 +109,7 @@ export function CasePresenceProvider({ children }: { children: ReactNode }) {
             layoutId="case-presence-pill"
             transition={{ layout: CORDER_PRESENCE_MORPH_TRANSITION }}
             style={{ borderRadius: 999 }}
-            href="#service"
+            href="#pricing"
             onClick={(e) => {
               e.preventDefault();
               setContactOpen(true);

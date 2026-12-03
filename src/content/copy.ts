@@ -11,7 +11,8 @@
  *
  *   This wrapper centralises the structural-typing fix in one place. Every
  *   component imports `copy` from here, never from `copy.json` directly.
- *   Future structured fields (`features.cells`, `faq.items`, ...) get their typing tightened here without touching the
+ *   Future structured fields (`privacy.cards`, `features.cells`, `faq.items`,
+ *   `pricing.tiers`, ...) get their typing tightened here without touching the
  *   underlying JSON or every consumer.
  *
  *   Source-of-truth still lives in `content/copy.json` — copywriter edits there.
@@ -20,10 +21,20 @@
 
 import raw from "@content/copy.json";
 
+/** Identifier for which sticky live-UI panel a How-step renders. */
+type HowLiveDemo = "no-bot" | "transcript" | "clarify" | "byok";
+
 export type Copy = typeof raw & {
   audienceLine: {
     /** Half-open word ranges `[start, end)` — see `_accentRangesNote` in copy.json. */
     accentRanges: ReadonlyArray<readonly [number, number]>;
+  };
+  how: typeof raw.how & {
+    steps: ReadonlyArray<
+      (typeof raw.how.steps)[number] & {
+        liveDemo: HowLiveDemo;
+      }
+    >;
   };
 };
 

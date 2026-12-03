@@ -396,10 +396,10 @@ function Sidebar({
             preview="Walked through setup and the menu-bar flow."
           />
           <MeetingItem
-            title="Old launch brief"
+            title="Old pricing draft"
             people={1}
             duration="3m 02s"
-            preview="Scratch notes from the first draft."
+            preview="Scratch notes before the launch tiers landed."
           />
         </div>
       ) : (
@@ -414,7 +414,7 @@ function Sidebar({
             active
           />
           <MeetingItem
-            title="Launch brief review"
+            title="Pricing strategy review"
             people={3}
             duration="12m 04s"
             preview="Right, so the next step is to validate it."
@@ -438,7 +438,7 @@ function Sidebar({
           <div className="hl-sidebar-section-label">This week</div>
 
           <MeetingItem
-            title="Q3 roadmap, eng meeting"
+            title="Q3 roadmap, eng all-hands"
             people={3}
             duration="40m 00s"
             preview="Right, so the next step is to validate it."
@@ -784,10 +784,10 @@ function Transcript({
             isSelf
           >
             <span className="hl-segment-line">
-              Agreed, let me share the launch brief after the call.
+              Agreed, let me share the pricing draft after the call.
             </span>{" "}
             <span className="hl-segment-line">
-              I will keep the scope tight.
+              I will keep the plan tight on scope.
             </span>
           </SegmentGroup>
 
@@ -798,7 +798,7 @@ function Transcript({
           >
             <span className="hl-segment-line">What about the timeline?</span>{" "}
             <span className="hl-segment-line">
-              We can cut the scope and follow up next week.
+              We can re-scope and follow up next week.
             </span>
           </SegmentGroup>
 
@@ -807,7 +807,7 @@ function Transcript({
               Let us also document the open questions in the brief.
             </span>{" "}
             <span className="hl-segment-line">
-              Otherwise we will keep arguing the same points.
+              Otherwise we will keep re-litigating the same points.
             </span>
           </SegmentGroup>
 
@@ -831,7 +831,7 @@ function Transcript({
             name="David Reed"
           >
             <span className="hl-segment-line">
-              Yes, send them a note tomorrow morning.
+              Yes, send them a heads-up tomorrow morning.
             </span>{" "}
             <span className="hl-segment-line">
               A 30 minute walkthrough should be enough.
@@ -892,23 +892,23 @@ function SummaryPane() {
       <div className="hl-summary-content">
         <h3 className="hl-md-h3">Overview</h3>
         <p className="hl-md-p">
-          The team walked through the launch brief and agreed to send it
-          out before Thursday. Scope stays tight; design loops in before the
-          walkthrough.
+          The team walked through the pricing draft and agreed to ship the
+          launch tiers before Thursday. Scope stays tight; design loops in
+          before the walkthrough.
         </p>
         <h3 className="hl-md-h3">Key points</h3>
         <ul className="hl-md-ul">
           <li className="hl-md-li">
-            Draft goes out <strong>before Thursday</strong>
+            Pro lands at <strong>$2.42/mo</strong> billed yearly, Max at $5.75
           </li>
-          <li className="hl-md-li">Scope stays tight for the first release</li>
-          <li className="hl-md-li">Design joins before the walkthrough</li>
+          <li className="hl-md-li">Launch prices cover monthly and yearly plans</li>
+          <li className="hl-md-li">Free tier keeps the full on-device transcript</li>
         </ul>
         <h3 className="hl-md-h3">Action items</h3>
         <ul className="hl-md-ul">
-          <li className="hl-md-li">Paul to share the launch brief after the call</li>
-          <li className="hl-md-li">David to rework the timeline and follow up Thursday</li>
-          <li className="hl-md-li">Send design a note tomorrow morning</li>
+          <li className="hl-md-li">Paul to share the pricing draft after the call</li>
+          <li className="hl-md-li">David to re-scope the timeline and follow up Thursday</li>
+          <li className="hl-md-li">Send design a heads-up tomorrow morning</li>
         </ul>
       </div>
     </div>
@@ -917,8 +917,8 @@ function SummaryPane() {
 
 const DEMO_CHAPTERS: ReadonlyArray<{ time: string; title: string; active?: boolean }> = [
   { time: "0:00", title: "Intro and agenda" },
-  { time: "1:32", title: "Launch brief walk-through", active: true },
-  { time: "5:18", title: "Launch date and channels" },
+  { time: "1:32", title: "Pricing draft walk-through", active: true },
+  { time: "5:18", title: "Launch discount and tiers" },
   { time: "9:00", title: "Timeline and scope" },
   { time: "14:05", title: "Action items and owners" },
 ];
