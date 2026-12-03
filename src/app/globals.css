@@ -1582,41 +1582,40 @@ button:focus:not(:focus-visible) {
   border-radius: 1px;
 }
 
-/* Feature: inline-SVG mocks. Shared frame for the six feature visuals.
- * The cell already supplies `.feature-cell__visual` margin-top:auto so the
- * mock floats to the bottom of the cell. We give each SVG a 12px radius,
- * 1px hairline, and let it claim full available width up to its natural
- * aspect ratio. Height is intrinsic (driven by SVG viewBox). */
-.ftr-svg {
+/* Feature: ink cartoon scenes (2026-12-03). One transparent 5:3 scene per
+ * cell. The slot height is fixed per breakpoint so all six scenes sit on the
+ * same baseline, and bleeds 18px into the cell padding so the drawings get
+ * room without touching the hairlines. */
+.feature-cell__visual--scene {
+  --scene-slot: clamp(176px, 20vw, 250px);
+  block-size: var(--scene-slot);
+  min-height: 0;
+  margin-inline: -18px;
+  padding-top: 14px;
+}
+.feature-scene {
+  display: block;
+  width: 100%;
+  max-width: calc((var(--scene-slot) - 14px) * 5 / 3);
+  transform-origin: center 60%;
+}
+.feature-scene img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
-  overflow: hidden;
 }
-
-/* The screen-video frame, popover widget and no-bot grid all paint their
- * own dark fill -- clip rounded corners cleanly. Other mocks already
- * include their card chrome inside the viewBox so they need no outer
- * border. */
-.ftr-svg--screen,
-.ftr-svg--popover,
-.ftr-svg--nobot {
-  background: transparent;
-}
-
-/* The popover viewBox is tall and narrow (320x298) so width:100% would
- * push its rendered height ~50% taller than neighbouring mocks. Cap the
- * rendered width so the popover floats in the cell at roughly the same
- * height as the screen/no-bot/languages frames -- it reads as a real
- * menu-bar popover rather than a stretched panel.
- *
- * Specificity boost: .feature-cell__visual > svg above sets width:100%
- * with (0,1,1); we need (0,2,1) to win. */
-.feature-cell__visual > .ftr-svg--popover {
-  width: 76%;
-  max-width: 240px;
-  margin-inline: auto;
+@media (max-width: 639px) {
+  /* Phone: the square crop fills the 88px thumbnail, no card frame. */
+  .feature-cell__visual.feature-cell__visual--scene {
+    block-size: 88px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .feature-cell__visual--scene > .feature-scene {
+    transform: none;
+    max-width: none;
+  }
 }
 
 /* Feature: drag split */
