@@ -10,11 +10,8 @@
  * Contract: see the admin panel spec. Base URL is the live Worker; it
  * can be pointed at a local `wrangler dev` via NEXT_PUBLIC_CORDER_API.
  */
+import { CORDER_API } from "@/lib/corder-api";
 import { getSupabase } from "@/lib/supabase";
-
-const CORDER_API =
-  process.env.NEXT_PUBLIC_CORDER_API ??
-  "https://corder-api.empqwork.workers.dev";
 
 // --- shared vocab ---------------------------------------------------------
 

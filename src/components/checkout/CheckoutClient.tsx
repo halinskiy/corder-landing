@@ -14,6 +14,13 @@ import {
   resolveTier,
   type PaddleBilling,
 } from "@/lib/paddle";
+import {
+  confirmUpgradeToMax,
+  formatDay,
+  formatMoney,
+  previewPlanChange,
+  type PlanDecision,
+} from "@/lib/plan-change";
 
 const DATA_SOURCE =
   "projects/corder-landing/src/components/checkout/CheckoutClient.tsx";
@@ -99,20 +106,51 @@ export function CheckoutClient() {
     return () => subscription.unsubscribe();
   }, []);
 
-  // ── Paddle. Open the inline checkout once we have a valid plan AND a
-  // signed-in user. Paddle.js is loaded async by app/layout.tsx,
-  // so poll briefly for window.Paddle on slow networks.
-  const mountedRef = useRef(false);
+  // ── Plan check. An account that already pays must never buy a second
+  // subscription: the Worker reads its live Paddle subscription and says
+  // whether this is a new purchase, a plan it already has, or Pro to Max
+  // in place with a charge for the days left.
+  const userId = user?.id ?? null;
+  const paidHint = user?.app_metadata?.tier as string | undefined;
+  const [decision, setDecision] = useState<PlanDecision | null>(null);
   useEffect(() => {
     if (!authChecked) return;
-    if (!priceId || !trackBilling) {
+    const tierName = resolveTier(trackBilling);
+    if (!priceId || !tierName) {
       setState("invalid");
       return;
     }
-    if (!user) {
+    if (!userId) {
       setState("signin");
       return;
     }
+    setState("loading");
+    let live = true;
+    previewPlanChange(tierName)
+      .then((d) => {
+        if (live) setDecision(d);
+      })
+      .catch(() => {
+        if (!live) return;
+        // Worker unreachable: a paying account goes to its account page
+        // rather than risk a second subscription; everyone else buys.
+        setDecision(
+          paidHint === "pro" || paidHint === "max"
+            ? { mode: "manage", tier: paidHint }
+            : { mode: "new" }
+        );
+      });
+    return () => {
+      live = false;
+    };
+  }, [authChecked, userId, paidHint, priceId, trackBilling]);
+
+  // ── Paddle. Open the inline checkout once the plan check says this is a
+  // new purchase. Paddle.js is loaded async by app/layout.tsx,
+  // so poll briefly for window.Paddle on slow networks.
+  const mountedRef = useRef(false);
+  useEffect(() => {
+    if (decision?.mode !== "new" || !user || !priceId) return;
     if (mountedRef.current) return;
 
     let attempts = 0;
@@ -171,7 +209,7 @@ export function CheckoutClient() {
     }
 
     return () => window.clearInterval(interval);
-  }, [authChecked, user, priceId, trackBilling, billing]);
+  }, [decision, user, priceId, trackBilling, billing]);
 
   if (state === "invalid") {
     return (
@@ -200,8 +238,16 @@ export function CheckoutClient() {
   // price shape to the smallest common subset across all three tiers.
   // Pro and Max do include the optional original; cast to the wider
   // shape so the strike-through render compiles.
+  // An upgrade keeps the subscription's own billing period, so the
+  // summary shows that price, whatever toggle the visitor came from.
+  const shownBilling: PaddleBilling =
+    decision?.mode === "upgrade"
+      ? decision.interval === "year"
+        ? "annual"
+        : "monthly"
+      : billing;
   const price = (
-    billing === "annual" ? tierData.annual : tierData.monthly
+    shownBilling === "annual" ? tierData.annual : tierData.monthly
   ) as {
     price: string;
     priceUnit: string;
@@ -267,12 +313,25 @@ export function CheckoutClient() {
         data-component="CheckoutPaddleFrame"
         data-source={DATA_SOURCE}
       >
-        {state === "loading" && (
+        {state === "loading" && (!decision || decision.mode === "new") && (
           <div className="checkout-page__paddle-loading" aria-live="polite">
             Loading checkout
           </div>
         )}
         {state === "signin" && <CheckoutSignIn />}
+        {decision?.mode === "upgrade" && <UpgradePanel offer={decision} />}
+        {decision?.mode === "current" && (
+          <PlanNote
+            heading={`You're already on ${decision.tier === "max" ? "Max" : "Pro"}`}
+            body="Your plan and invoices are in your account."
+          />
+        )}
+        {decision?.mode === "manage" && (
+          <PlanNote
+            heading="You already have a plan"
+            body="Change it from your account, so you never pay for two."
+          />
+        )}
         {state === "paddle-missing" && (
           <div className="checkout-page__paddle-error">
             <p>Checkout could not start. Try refreshing the page.</p>
@@ -288,6 +347,94 @@ export function CheckoutClient() {
             class name is what `settings.frameTarget` above points at. */}
         <div className="checkout-page__paddle-frame" />
       </div>
+    </div>
+  );
+}
+
+/**
+ * Pro to Max in place: the same subscription moves to Max, Paddle charges
+ * the difference for the days left in the period now, and the next renewal
+ * bills the full Max price. A declined charge leaves the plan on Pro.
+ */
+function UpgradePanel({
+  offer,
+}: {
+  offer: Extract<PlanDecision, { mode: "upgrade" }>;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const now = formatMoney(offer.amount_now, offer.currency);
+  const next = offer.next_amount
+    ? formatMoney(offer.next_amount, offer.currency)
+    : null;
+  const per = offer.interval === "year" ? "a year" : "a month";
+  const then =
+    next && offer.next_billed_at
+      ? `, then ${next} ${per} from ${formatDay(offer.next_billed_at)}`
+      : "";
+
+  async function confirm() {
+    setBusy(true);
+    setError(null);
+    const r = await confirmUpgradeToMax();
+    setBusy(false);
+    if (r.ok) {
+      setDone(true);
+      return;
+    }
+    setError(
+      r.reason === "payment_failed"
+        ? "The card was declined and your plan has not changed. Update the card in your account and try again."
+        : "Could not switch the plan. Nothing changed, try again in a minute."
+    );
+  }
+
+  if (done) {
+    return (
+      <PlanNote
+        heading="You're on Max"
+        body="Corder switches to Max the next time you open it."
+      />
+    );
+  }
+
+  return (
+    <div className="checkout-page__signin">
+      <h2 className="checkout-page__signin-heading">Upgrade to Max</h2>
+      <p className="checkout-page__signin-sub">
+        {`You're on Pro. Pay ${now} now for the days left in this period${then}.`}
+      </p>
+      <button
+        type="button"
+        onClick={confirm}
+        disabled={busy}
+        className="cta-pill cta-pill--primary account-auth-submit inline-flex items-center justify-center"
+      >
+        {busy ? "Upgrading…" : `Pay ${now} and upgrade`}
+      </button>
+      {error && (
+        <p className="account-auth-error" role="alert">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** A plan the account already holds: no purchase, a way to the account. */
+function PlanNote({ heading, body }: { heading: string; body: string }) {
+  return (
+    <div className="checkout-page__signin">
+      <h2 className="checkout-page__signin-heading">{heading}</h2>
+      <p className="checkout-page__signin-sub">{body}</p>
+      <Link
+        href="/account/"
+        className="cta-pill cta-pill--ghost account-auth-submit inline-flex items-center justify-center"
+      >
+        Open account
+      </Link>
     </div>
   );
 }

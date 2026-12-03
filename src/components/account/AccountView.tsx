@@ -2,12 +2,20 @@
 
 import { useCallback, useEffect, useState } from "react";
 
+import { copy } from "@/content/copy";
+import { CORDER_API } from "@/lib/corder-api";
 import { getSupabase, SUPABASE_CONFIGURED } from "@/lib/supabase";
 
 const DATA_SOURCE =
   "projects/corder-landing/src/components/account/AccountView.tsx";
 
-const API_BASE = "https://corder-api.empqwork.workers.dev";
+const API_BASE = CORDER_API;
+
+// Pro moves to Max in place through checkout, which shows the charge for the
+// days left and never sells a second subscription.
+const MAX_TRACK =
+  copy.pricing.tiers.find((t) => t.name === "Max")?.trackBilling ?? "max";
+const UPGRADE_HREF = `/checkout/?tier=${MAX_TRACK}&billing=monthly`;
 
 type Me = {
   email: string | null;
@@ -347,13 +355,20 @@ function PlanCard({ me, token }: { me: Me; token: string | null }) {
             Upgrade
           </a>
         ) : (
-          <button
-            className="acct-btn acct-btn--outline"
-            onClick={openPortal}
-            disabled={opening}
-          >
-            {opening ? "Opening…" : "Manage subscription"}
-          </button>
+          <>
+            {me.tier === "pro" && !canceling && (
+              <a href={UPGRADE_HREF} className="cta-pill cta-pill--primary acct-btn">
+                Upgrade to Max
+              </a>
+            )}
+            <button
+              className="acct-btn acct-btn--outline"
+              onClick={openPortal}
+              disabled={opening}
+            >
+              {opening ? "Opening…" : "Manage subscription"}
+            </button>
+          </>
         )}
       </div>
       {err && <p className="acct-err">{err}</p>}

@@ -7032,7 +7032,7 @@ button:focus:not(:focus-visible) {
 }
 
 /* Pin the action to the bottom so it lines up across the equal-height row. */
-.acct-actions { margin-top: auto; padding-top: 24px; }
+.acct-actions { margin-top: auto; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
 .acct-btn {
   display: inline-flex;
   align-items: center;
