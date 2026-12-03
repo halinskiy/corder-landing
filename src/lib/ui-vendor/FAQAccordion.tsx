@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useState, type ReactNode } from "react";
 
 import { cn } from "./cn";
@@ -158,24 +158,25 @@ export function FAQItem({
         </span>
       </button>
 
-      <AnimatePresence initial={false}>
-        {open && (
-          <motion.div
-            initial={prefersReduced ? false : { height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={prefersReduced ? undefined : { height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: EASE_OUT }}
-            style={{ overflow: "hidden" }}
-          >
-            <div
-              className="pb-5 pr-8 text-[16px] leading-[1.65] text-[var(--color-text-muted)]"
-              style={{ maxWidth: "640px" }}
-            >
-              {answer}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* The answer is always in the DOM, collapsed to zero height when
+          closed, so it ships in the static HTML. Crawlers that do not run
+          JavaScript (AI search bots among them) read the answers, not just
+          the questions. `inert` keeps a closed answer out of the tab order
+          and the accessibility tree. */}
+      <motion.div
+        initial={false}
+        animate={open ? { height: "auto", opacity: 1 } : { height: 0, opacity: 0 }}
+        transition={prefersReduced ? { duration: 0 } : { duration: 0.35, ease: EASE_OUT }}
+        style={{ overflow: "hidden" }}
+        inert={!open}
+      >
+        <div
+          className="pb-5 pr-8 text-[16px] leading-[1.65] text-[var(--color-text-muted)]"
+          style={{ maxWidth: "640px" }}
+        >
+          {answer}
+        </div>
+      </motion.div>
     </div>
   );
 }

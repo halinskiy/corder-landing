@@ -143,6 +143,15 @@ const JSON_LD = {
       image: `${SITE_URL}/og-image.png`,
       softwareVersion: "0.15.78",
       downloadUrl: `${SITE_URL}/install/`,
+      // Pages about this same app elsewhere: the source repo and the
+      // Product Hunt listing. Lets engines tie third-party mentions of
+      // "Corder" to this site instead of to another product of that name.
+      sameAs: [
+        "https://github.com/halinskiy/Corder",
+        "https://www.producthunt.com/products/corder",
+      ],
+      license: "https://www.gnu.org/licenses/gpl-3.0.html",
+      isAccessibleForFree: true,
       featureList: copy.features.cells.map((c) => c.heading).join(", "),
       offers: [
         {

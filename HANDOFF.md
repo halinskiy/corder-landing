@@ -435,3 +435,24 @@ notes:
   decorative brand marks, min-height: 100vh centring, or new outer
   containers on new pages -- this was confirmed multiple times
   with the maker. See `feedback_corder_standalone_page_offsets`.
+
+## Articles: comparisons, alternatives, guides (2026-12-03)
+
+Purpose: pages that answer the questions buyers ask ChatGPT, Claude, Perplexity and Google ("Granola alternatives", "record a Teams meeting on a Mac without a bot"), so answer engines can find and quote Corder. Research behind it: `research/ai-visibility/` (EVIDENCE.md, COMPETITOR-FACTS.md, OFFSITE.md, PANEL.md). That folder is kept out of git on purpose: this repo is public and it holds the outreach plan and drafts. It lives on the maker's Mac only.
+
+- **Registry:** `src/content/articles/registry.ts` (`ARTICLES`). One list feeds the `[slug]` route, the `/compare/` hub and the sitemap. A page exists in all three or in none.
+- **Bodies:** `src/content/articles/<slug>.tsx`, registered in `src/content/articles/bodies.ts`. Plain JSX (h2, p, ul) plus `FactTable` and `Sources` from `src/components/article/ArticleShell.tsx`.
+- **Competitor facts:** `src/content/competitors.ts`, one object per product with source URLs and a `checked` date. Tables read from it. Fix a fact there once, then bump `updated` on the pages that show it. Never move `updated` without a real edit.
+- **Route:** `src/app/[slug]/page.tsx` (static, `dynamicParams = false`). Pages live at the site root: `/corder-vs-granola/`, `/granola-alternatives/` and so on.
+- **Shell:** `.legal-page` reading column (same as privacy and docs) + `.article-page` styles at the end of `globals.css`. H1, one-paragraph answer, "Written by the team that makes Corder. Updated <date>.", body, one CTA.
+- **Rules for every page:** written by the maker and says so; a "where X is the better choice" section on every comparison; every outside fact has a source in the page's Sources list; prices "as of <month year>"; no logos or screenshots of other products; Frame A (no bot joins the call), never covert or invisible.
+- **Re-check facts:** every 3 months, and after any competitor pricing change. Holiday promos are not list prices.
+
+## Crawl plumbing (2026-12-03)
+
+- **FAQ answers ship in the HTML.** `FAQAccordion` keeps the closed answer in the DOM at height 0 with `inert`, so crawlers that do not run JavaScript read answers, not only questions. Do not go back to conditional rendering.
+- **Sitemap dates are real.** `src/app/sitemap.ts` dates each URL by the last git commit touching its sources. CI checks out full history (`fetch-depth: 0` in `deploy.yml`) for this. New indexable page = new `ROUTES` entry with its source paths.
+- **IndexNow.** Key file `public/58c51fa7c9698b39824e92ac95ed7753.txt`. The deploy job pings `api.indexnow.org` with every sitemap URL after Pages goes live (fail-soft). Bing's index feeds Copilot and ChatGPT search.
+- **JSON-LD.** SoftwareApplication carries `sameAs` (GitHub repo, Product Hunt), `license` (GPL-3.0) and `isAccessibleForFree`. Articles add their own `Article` node pointing at `#software` and `#org`.
+- **Version in JSON-LD.** `scripts/sync-corder-version.mjs` now sends `GITHUB_TOKEN` in CI; without it the GitHub API rate limit left `softwareVersion` stale.
+- `content/copy.json` still has an unrendered `comparison` block whose cells are out of date (see COMPETITOR-FACTS.md, "Verdict on the existing comparison table"). Do not render it as is.

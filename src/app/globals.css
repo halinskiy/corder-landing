@@ -7914,3 +7914,126 @@ button.cta-pill { cursor: pointer; }
   bottom: max(var(--presence-bottom, 32px), calc(env(safe-area-inset-bottom, 0px) + 28px));
   z-index: 31;
 }
+
+/* ----------------------------------------------------------------------
+ *  Articles (/compare/ hub, /corder-vs-*, /*-alternatives, guides)
+ *  2026-12-03. Built on the .legal-page reading column so the articles
+ *  read like the privacy policy and docs: one publication, one voice.
+ *  Only the pieces the legal shell lacks live here.
+ * ---------------------------------------------------------------------- */
+
+.article-page .article-page__lede {
+  max-width: 62ch;
+  margin-bottom: 16px;
+  font-size: 18px;
+  color: var(--color-text);
+}
+
+.article-page__meta {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--color-text-muted);
+}
+
+/* Tables in articles stay at the 16px floor (the legal table is 14px for
+ * the dense sub-processor list) and scroll sideways on phones. */
+.article-table-wrap {
+  margin: 8px 0 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.article-table-wrap:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.legal-page .legal-body .article-table {
+  min-width: 560px;
+  margin: 0;
+  font-size: 16px;
+}
+/* Side by side: the label column takes 22% and the product columns
+ * split the rest evenly, whatever their text length. */
+.legal-page .legal-body .article-table--compare {
+  table-layout: fixed;
+}
+.legal-page .legal-body .article-table--compare thead th:first-child {
+  width: 22%;
+}
+.legal-page .legal-body .article-table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--color-text-muted);
+}
+.legal-page .legal-body .article-table th[scope="row"] {
+  background: transparent;
+  white-space: normal;
+}
+
+/* Prose keeps the 65ch reading measure; tables use the full 1080 px
+ * article width so three or more columns do not squeeze into it. */
+.article-page .legal-body.article-page__body {
+  max-width: none;
+}
+.article-page .article-page__body > :not(.article-table-wrap) {
+  max-width: 65ch;
+}
+
+.legal-page .legal-body .article-sources {
+  margin: 0 0 24px;
+  padding-left: 22px;
+  font-size: 16px;
+}
+
+/* Phones: full-width button, the link centred under it on the same axis.
+ * From 768 px: button and link side by side. */
+.article-page__cta {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .article-page__cta {
+    flex-direction: row;
+    gap: 24px;
+  }
+}
+.article-page__more {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-page .legal-body .compare-hub__list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+.legal-page .legal-body .compare-hub__list li {
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-border);
+}
+.legal-page .legal-body .compare-hub__list li:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+.legal-page .legal-body .compare-hub__list a {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+}
+.legal-page .legal-body .compare-hub__list a:hover {
+  color: var(--color-accent);
+}
+.legal-page .legal-body .compare-hub__list p {
+  margin: 4px 0 0;
+}

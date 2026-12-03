@@ -60,6 +60,12 @@ async function resolveTarget() {
     headers: {
       Accept: "application/vnd.github+json",
       "User-Agent": "corder-landing-sync",
+      // In CI the anonymous API limit is shared by every job on the runner
+      // IP and runs out, so the deploy kept shipping a stale version. The
+      // workflow passes its own token; locally the call stays anonymous.
+      ...(process.env.GITHUB_TOKEN
+        ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }
+        : {}),
     },
   });
   if (!res.ok) throw new Error(`GitHub API ${res.status}`);

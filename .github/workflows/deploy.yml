@@ -19,6 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          # Full history: the sitemap dates each page by its last real commit.
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: 22
@@ -27,6 +30,7 @@ jobs:
       - run: npm run build
         env:
           NODE_ENV: production
+          GITHUB_TOKEN: ${{ github.token }}
           NEXT_PUBLIC_CONTACT_ENDPOINT: ${{ vars.NEXT_PUBLIC_CONTACT_ENDPOINT }}
       - name: Add .nojekyll
         run: touch out/.nojekyll
@@ -43,3 +47,25 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      # Tell Bing (and the other IndexNow engines) which URLs exist, right
+      # after they go live. Bing's index feeds Copilot and ChatGPT search.
+      # Key file: public/58c51fa7c9698b39824e92ac95ed7753.txt. The cache-busting
+      # query skips the CDN copy of the old sitemap. Fail-soft: a ping error
+      # never fails the deploy.
+      - name: Ping IndexNow
+        continue-on-error: true
+        run: |
+          sleep 30
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          key = "58c51fa7c9698b39824e92ac95ed7753"
+          xml = urllib.request.urlopen("https://getcorder.com/sitemap.xml?v=" + os.environ["GITHUB_SHA"], timeout=30).read().decode()
+          urls = re.findall(r"<loc>([^<]+)</loc>", xml)
+          body = json.dumps({"host": "getcorder.com", "key": key,
+                             "keyLocation": f"https://getcorder.com/{key}.txt",
+                             "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                       headers={"Content-Type": "application/json; charset=utf-8"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print("IndexNow", r.status, len(urls), "urls")
+          PY

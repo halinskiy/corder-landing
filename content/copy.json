@@ -655,6 +655,10 @@
             "href": "/case/"
           },
           {
+            "label": "Compare",
+            "href": "/compare/"
+          },
+          {
             "label": "Contact Us",
             "href": "/contact/"
           }

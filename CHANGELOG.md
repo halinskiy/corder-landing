@@ -1,3 +1,12 @@
+## 2026-12-03 AI search visibility: articles and crawl plumbing
+- Baseline: in 22 unbranded buyer questions each, ChatGPT, Google AI Mode and Brave never named Corder; asked about Corder by name, ChatGPT and Google were accurate, Brave quoted old prices and macOS 14+.
+- New pages at the site root: corder-vs-granola, corder-vs-otter, corder-vs-macwhisper, granola-alternatives, otter-alternatives, meeting-recorder-mac-without-bot, record-teams-meeting-mac, plus the /compare/ hub (footer link "Compare"). Every competitor fact comes from the vendor's own page, read 3 December 2026, and is listed under each table.
+- FAQ answers now ship in the static HTML (closed answers collapsed with `inert`), so crawlers that do not run JavaScript read them.
+- Sitemap dates each page by its last git commit and lists /docs/api, /docs/mcp and the new pages; CI checks out full history for it.
+- IndexNow: key file in public/, ping after every deploy.
+- JSON-LD: SoftwareApplication gets sameAs (GitHub repo, Product Hunt), license and isAccessibleForFree.
+- CI: the version sync sends GITHUB_TOKEN, so softwareVersion and the install link stop going stale on rate limits.
+
 ## 2026-10-09
 
 - Copy aligned with the product: Apple Silicon and macOS 14.2 everywhere (hero hint, pricing microcopy, FAQ, floating download card); FAQ says Pro and Max are on sale at the launch price; the Pro cloud line counts audio hours of both tracks and no longer promises cloud speaker labels (diarization is on-device for every tier), replaced by transcript polish; the cloud FAQ explains the signed-in exceptions on Free and what an account stores.
